@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccae7f576a52a984281ce3920c5d4566, type: 3}
+  m_Name: Mod_BulletDeflect
+  m_EditorClassIdentifier: 
+  displayName: "\u5F39\u53CD\u5B50\u5F39"
+  description: "\u4E0D\u65A9\u788E\uFF1A\u5200\u9762\u628A\u5B50\u5F39\u6CBF\u5200\u7EBF\u5F39\u56DE\uFF0C\u4FDD\u6301\u539F\u751F\u5B50\u5F39\u6548\u679C\u5E76\u5F52\u5C5E\u73A9\u5BB6\u65B9\uFF0C\u5F39\u56DE\u53EF\u51FB\u6740\u654C\u4EBA\u3002"
+  deflectSpeed: 20

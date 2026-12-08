@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ff07b510f524d9b82fba65a77bf7de4, type: 3}
+  m_Name: CampaignGraph_Test
+  m_EditorClassIdentifier: 
+  campaignId: sword-campaign-test
+  entryLevelId: level-test
+  levels:
+  - id: level-test
+    displayName: "\u6D4B\u8BD5\u5173\u5361"
+    config: {fileID: 11400000, guid: b4ccbd1c03786aa4d9e24096112a6e63, type: 2}
+    entrySandboxId: test-l1
+    sandboxes:
+    - id: test-l1
+      displayName: "\u6D4B\u8BD5\u5C0F\u623F\u95F4"
+      scenePath: Assets/Scenes/Levels/Campaign_Test.unity
+      spawnPoint: {x: -5.5, y: 1, z: 0}
+      spawnYaw: 90
+      stages:
+      - id: tw1
+        displayName: "\u6D4B\u8BD5\u6CE2 1"
+        editorPosition: {x: 0, y: 0}
+        optional: 0
+        prerequisites: []
+        prerequisiteJoin: 0
+        conditions: []
+        objectiveJoin: 0
+        objectives:
+        - id: obj-tw1
+          displayName: "\u6E05\u9664\u6D4B\u8BD5\u6CE2 1"
+          kind: 0
+          targetId: 
+          count: 1
+          seconds: 1
+          persistCompletion: 0
+          unlockFlag: 
+          script: {fileID: 0}
+      - id: tw2
+        displayName: "\u6D4B\u8BD5\u6CE2 2"
+        editorPosition: {x: 0, y: 0}
+        optional: 0
+        prerequisites:
+        - tw1
+        prerequisiteJoin: 0
+        conditions: []
+        objectiveJoin: 0
+        objectives:
+        - id: obj-tw2
+          displayName: "\u6E05\u9664\u6D4B\u8BD5\u6CE2 2"
+          kind: 0
+          targetId: 
+          count: 1
+          seconds: 1
+          persistCompletion: 0
+          unlockFlag: 
+          script: {fileID: 0}
+      exits: []
+  assets: {fileID: 11400000, guid: 2775daffa61fb1c44b7e350b3177e528, type: 2}

@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4e371bbf0065af45acb1ae395046541, type: 3}
+  m_Name: VFXConfig
+  m_EditorClassIdentifier: 
+  enemyTint: {r: 0.85, g: 0.08, b: 0.06, a: 1}
+  whiteTint: {r: 0.92, g: 0.92, b: 0.93, a: 1}
+  hotCore: {r: 1, g: 0.85, b: 0.75, a: 1}
+  dustLight: {r: 0.62, g: 0.62, b: 0.64, a: 1}
+  dustDark: {r: 0.42, g: 0.42, b: 0.44, a: 1}
+  slashColor: {r: 1.7, g: 1.7, b: 1.7, a: 1}
+  scarColor: {r: 1.4, g: 1.4, b: 1.45, a: 1}
+  scarMaterial: {fileID: 2100000, guid: 33ca6afc1c1c8aa42b89cbf2cb92a4ba, type: 2}
+  scarWidthStart: 0.05
+  scarWidthMax: 0.4
+  scarWidthEnd: 0.08
+  scarWidthPeak: 0.66
+  scarLifetime: 1.8
+  scarDissolveStart: 0.45
+  scarGlitchCellsAlong: 22
+  scarGlitchCellsAcross: 6
+  scarGlitchStrength: 1
+  scarGlitchShift: 0.1
+  cutDissolveMaterial: {fileID: 2100000, guid: 956849e288ea40541adf6dbd7fdbb556, type: 2}
+  cutDissolveSeconds: 3
+  cutErodeCells: 5
+  cutErodeJitter: 0.5
+  cutGlyphStrength: 0.25
+  cutGlyphDrift: 2
+  cutGlowStrength: 0.1
+  cutDataStrength: 0.5
+  cutFaceTint: 0.3
+  cutAccentFromObject: 1
+  cutDataColor: {r: 0.35, g: 1.5, b: 1.8, a: 1}
+  cutErodeSoftness: 0.35
+  cutScanSpeed: 1
+  cutDataCells: 2
+  cutDataDensity: 0.3
+  cutGlitchSplit: 0.05
+  cutErrorChance: 0.366
+  cutOutlineOn: 1
+  cutOutlineWidth: 0.035
+  cutOutlineLight: {r: 0.86, g: 0.87, b: 0.9, a: 1}
+  shakeOnHit: 0.08
+  shakeOnKill: 0.2
+  shakeOnBreak: 0.25
+  burstTint: {r: 0.4, g: 2.6, b: 2.9, a: 1}
+  bloomIntensity: 1.1
+  bloomThreshold: 1.15
+  debrisPoolMax: 150
+  debrisHeatSeconds: 0.12
+  debrisBurstGain: 6.5
+  debrisBurstDrag: 1.2
+  debrisAngularDrag: 2.5
+  debrisSubBurstForce: 2.2
+  debrisHeatIntensity: 2.2
+  sliceLinearDrag: 0.9
+  sliceAngularDrag: 2.2
+  sliceDiagonalForward: 0.9
+  sliceFlightSeconds: 0.6
+  sliceFlightSpeedScale: 0.32
+  sliceFlightGravity: 5
+  sliceSpinRollAngle: 26
+  sliceSpinRate: 11

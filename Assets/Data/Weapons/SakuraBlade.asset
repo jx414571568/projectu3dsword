@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbddf4ea86e0baf4195079d4259576f0, type: 3}
+  m_Name: SakuraBlade
+  m_EditorClassIdentifier: 
+  displayName: "\u6A31\u82B1\u5200\xB7SAKURA"
+  description: "\u8F7B\u5FEB\u578B\u592A\u5200\uFF1A\u4F24\u5BB3\u7565\u4F4E\u3001\u65A9\u5207\u7A81\u8FDB\u66F4\u5FEB\u3001\u84C4\u529B\u66F4\u77ED\u3002\u914D\u5957\u9057\u7269\uFF08\u73AF\u5F62\u65A9/\u504F\u8F6C\u5F39\uFF09\u8BBE\u8BA1\u4E2D\u7684\u53C2\u8003\u6B66\u5668\u3002"
+  trailColor: {r: 2.55, g: 2.35, b: 2.3, a: 1}
+  trailWidth: 0.5
+  trailLifetime: 0.34
+  trailGlowScale: 3.4
+  leftAction:
+    actionType: 1
+    damage: 100
+    minDistance: 400
+    maxDistance: 700
+    chargeFullTime: 0.12
+    chargeCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    layerCost: 1
+  rightAction:
+    actionType: 1
+    damage: 100
+    minDistance: 900
+    maxDistance: 2000
+    chargeFullTime: 1
+    chargeCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    layerCost: 3
+  dashSpeed: 110
+  slashFlowRate: 0.06
+  unitScale: 0.01
+  hitStopOnHit: 0.04
+  hitStopOnKill: 0.1
+  hitStopOnBreak: 0.08
+  bounceAngle: 45
+  bounceFactor: 0.8
+  maxBounces: 8
+  flowSlideSpeed: 30
+  maxLayers: 3
+  layerRegenInterval: 0.3
+  modules:
+  - hook: 0
+    role: 1
+    module: {fileID: 11400000, guid: 2b1882d3bf29c174790ba426a6187a17, type: 2}
+  graph: {fileID: 11400000, guid: f008085fdd2ff5c49af8a2ce05e1b715, type: 2}

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SWORD Sprint 看板</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2330; --mute:#6b7280; --line:#e3e6eb;
+          --p0:#dc2626; --p1:#d97706; --p2:#2563eb; --done:#16a34a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.6 -apple-system,"Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:20px 28px; background:#fff; border-bottom:1px solid var(--line); }
+  header h1 { margin:0 0 4px; font-size:20px; }
+  header .meta { color:var(--mute); font-size:13px; }
+  main { padding:20px 28px; }
+  .sprint { margin-bottom:28px; }
+  .sprint h2 { font-size:16px; margin:0 0 4px; }
+  .sprint .goal { color:var(--mute); margin-bottom:12px; }
+  .cols { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .col { background:#eceef2; border-radius:8px; padding:10px; min-height:120px; }
+  .col h3 { margin:2px 4px 10px; font-size:13px; color:var(--mute); text-transform:uppercase; letter-spacing:.04em; }
+  .card { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--p2);
+          border-radius:6px; padding:10px 12px; margin-bottom:8px; }
+  .card.p0 { border-left-color:var(--p0); }
+  .card.p1 { border-left-color:var(--p1); }
+  .card.p2 { border-left-color:var(--p2); }
+  .card.done { border-left-color:var(--done); opacity:.75; }
+  .card .title { font-weight:600; margin-bottom:4px; }
+  .card .desc { color:var(--mute); font-size:13px; }
+  .tag { display:inline-block; font-size:11px; padding:1px 6px; border-radius:4px; margin-right:6px;
+         background:#e5e7eb; color:#374151; font-weight:600; }
+  .tag.p0 { background:#fee2e2; color:var(--p0); }
+  .tag.p1 { background:#fef3c7; color:var(--p1); }
+  .tag.p2 { background:#dbeafe; color:var(--p2); }
+  .tag.done { background:#dcfce7; color:var(--done); }
+  .empty { color:#9ca3af; font-size:13px; padding:8px; }
+  .legend { color:var(--mute); font-size:12px; margin-top:6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>SWORD · Sprint 看板</h1>
+  <div class="meta">数据来源：docs/sprint/board.html 内嵌 · 最近更新 2026-12-08 · 优先级 P0 紧急 / P1 重要 / P2 常规</div>
+</header>
+<main id="app"></main>
+
+<script>
+// 数据单一来源：修改任务只改这里。status: todo | doing | done
+const SPRINTS = [
+  {
+    id: "S1",
+    name: "Sprint 1 · 收尾重构与工具链稳定",
+    goal: "把本轮已动手的重构收口，并让批处理验证不再产生资产噪音。",
+    tasks: [
+      { p:"P0", status:"done",  title:"统一实体注册表，去掉运行时全场景扫描",
+        desc:"EnemyBullet.Live 注册表替代 PlayerHealth 热路径扫描；ReplayDirector 保留全量扫描（需含失活实体）。BatchVerify 全 PASS。" },
+      { p:"P0", status:"done",  title:"BatchVerify 不再每次重写敌人类型标记",
+        desc:"根因：标记材质用 Object 引用比较，预制体往返后误判为不同。改为按资产路径判等。两次连续运行第二次 0 次重写。" },
+      { p:"P0", status:"done",  title:"提交 4 个敌人预制体的收敛结果",
+        desc:"已随提交 4e18716 入库（仅 6 行 m_Materials GUID 收敛）。提交前 BatchVerify：退出码 0、error CS 0、0 次重写、自检全 PASS。" },
+      { p:"P1", status:"done",  title:"2B1 切片渲染下沉：编辑器视觉验证",
+        desc:"ShatterVisualFactory.AttachMeshVisual + SliceSpawner 经工厂创建，已随 4e18716 提交。用户在编辑器内确认切片效果 OK。" },
+      { p:"P1", status:"done",  title:"处理 Char_RIN.asset 与角色未提交改动",
+        desc:"已封存至 stash@{0}（wip-character-itsuki-rin-2026-12-08）：Itsuki 材质、Char_RIN.asset、CharacterConfig.cs、CharacterVisualSpawner.cs。恢复用 git stash pop。" },
+      { p:"P2", status:"done",  title:"核查 SliceSpawner.cs「乱码注释」（已关闭：无需修复）",
+        desc:"核实：全部 .cs 为合法 UTF-8；SliceSpawner 63 行中文注释解码正常，无 U+FFFD。所谓乱码是终端按 GB2312 回退解码的显示错误，非文件损坏。不做任何替换。" },
+    ]
+  },
+  {
+    id: "S2",
+    name: "Sprint 2 · 结构整理（暂缓项）",
+    goal: "降低大文件与职责耦合，为后续功能让路。全部为结构改动，不改玩法行为。",
+    tasks: [
+      { p:"P1", status:"done", title:"拆分 CampaignAssetGenerator 为三个 partial 文件",
+        desc:"已提交 f55f5c7：.cs（编排/常量/辅助）、.Assets.cs、.Scene.cs。45 成员与 38 常量逐一比对无差异；BatchVerify 退出码 0、error CS 0、全部自检 PASS，连续运行 0 次重写。过程中遗漏常量区导致 856 个编译错误，已补回并重验。" },
+      { p:"P2", status:"done", title:"回放导演拆分评估（ReplayDirector 429 行）",
+        desc:"评估文档 docs/review/ReplayDirector-Split.zh-CN.md。结论：暂缓拆分（时序与共享游标耦合、回归面大）。可安全先做：SampleTrack、HideAll 搬迁。不应同轮拆 ReplayFlow 与 FireEvents。" },
+    ]
+  },
+  {
+    id: "S3",
+    name: "Sprint 3 · 高风险下沉（暂缓项）",
+    goal: "把 Core 中残留的渲染对象创建迁出。风险高，必须先锁住碰撞行为。",
+    tasks: [
+      { p:"P0", status:"todo", title:"前置：为子弹/碎块碰撞参数补测试",
+        desc:"记录 EnemyBullet、PlayerProjectile、DebrisSpawner 的 Collider 尺寸、localScale、命中结果，作为迁移前的基线。" },
+      { p:"P1", status:"todo", title:"2B2 子弹/碎块 CreatePrimitive 外壳下沉",
+        desc:"CreatePrimitive 同时生成 Collider，拉长弹体依赖标准几何。须在基线测试通过后再做，并需编辑器内物理回归。" },
+    ]
+  }
+];
+
+const LABEL = { todo:"待办", doing:"进行中", done:"已完成" };
+const COLS = [["todo","待办"],["doing","进行中"],["done","已完成"]];
+
+function card(t) {
+  const cls = t.status === "done" ? "card done" : "card " + t.p.toLowerCase();
+  return `<div class="${cls}">
+    <div class="title"><span class="tag ${t.status==='done'?'done':t.p.toLowerCase()}">${t.status==='done'?'已完成':t.p}</span>${escape(t.title)}</div>
+    <div class="desc">${escape(t.desc)}</div>
+  </div>`;
+}
+function escape(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function render() {
+  const html = SPRINTS.map(s => {
+    const cols = COLS.map(([key,label]) => {
+      const items = s.tasks.filter(t => t.status === key)
+        .sort((a,b) => a.p.localeCompare(b.p));
+      const body = items.length ? items.map(card).join("") : `<div class="empty">无</div>`;
+      return `<div class="col"><h3>${label} · ${items.length}</h3>${body}</div>`;
+    }).join("");
+    const total = s.tasks.length, done = s.tasks.filter(t=>t.status==='done').length;
+    return `<section class="sprint">
+      <h2>${escape(s.name)} <span class="tag">${done}/${total} 完成</span></h2>
+      <div class="goal">目标：${escape(s.goal)}</div>
+      <div class="cols">${cols}</div>
+    </section>`;
+  }).join("");
+  document.getElementById("app").innerHTML = html +
+    `<div class="legend">优先级：P0 紧急（阻塞后续）· P1 重要 · P2 常规。修改任务请编辑页面底部的 SPRINTS 数组。</div>`;
+}
+render();
+</script>
+</body>
+</html>

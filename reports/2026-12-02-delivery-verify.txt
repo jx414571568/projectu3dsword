@@ -1,0 +1,18 @@
+SWORD 交付验收（2026-12-02）
+引擎: 团结 2022.3.62t18
+编译: unity_editor.refresh outcome=succeeded, 0 error / 0 warning
+配置校验: PASS (0 issues)
+场景: Assets/Scenes/Levels/Campaign_L01.unity
+
+SkillSystemSelfTest: PASS (21)
+LevelSystemSelfTest: PASS (10)
+CharacterSystemSelfTest: PASS (7)
+CampaignMachinerySelfTest: PASS (93)
+StageOneSelfTest: PASS (27)
+FrameworkGuardSelfTest: PASS (7)
+
+Play Mode 冒烟（Campaign_L01）:
+- 开局进入 Preparing → BeginGameplay → Playing
+- 斩击命中并击杀 1 名敌人（Kills +1，目标 IsAlive=false）
+- Console: 0 error / 0 exception
+- 未在本轮自动清场验证完整回放；回放/清场由人工通关验收

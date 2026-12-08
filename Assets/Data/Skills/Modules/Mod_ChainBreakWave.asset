@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eef57f613bfc454c8f4ba6d34284c2b5, type: 3}
+  m_Name: Mod_ChainBreakWave
+  m_EditorClassIdentifier: 
+  displayName: "\u8FDE\u9501\u7834\u969C\u6CE2"
+  description: "\u51FB\u7834\u53EF\u7834\u574F\u7269\u540E\uFF0C\u5411\u5468\u56F4\u969C\u788D\u4F20\u64AD\u4E00\u6B21\u8FDE\u9501\u7C89\u788E\uFF08\u5171\u4EAB\u7834\u969C\u9884\u7B97\uFF09\u3002"
+  radius: 3
+  damageMultiplier: 1

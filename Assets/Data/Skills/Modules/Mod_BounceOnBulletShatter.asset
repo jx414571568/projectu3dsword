@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 232a7ae7dc57ee942b32ea125fcaf7bd, type: 3}
+  m_Name: Mod_BounceOnBulletShatter
+  m_EditorClassIdentifier: 
+  displayName: "\u65A9\u788E\u5B50\u5F39\xB7\u53CD\u5F39"
+  description: "\u65A9\u788E\u5B50\u5F39\u540E\u5200\u7EBF\u4E0D\u518D\u7A7F\u900F\uFF0C\u4ECE\u547D\u4E2D\u70B9\u955C\u9762\u53CD\u5F39\u2014\u2014\u8FDE\u9501\u65A9\u7684\u5F15\u64CE\u3002"

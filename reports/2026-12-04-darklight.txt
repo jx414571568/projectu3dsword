@@ -1,0 +1,150 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Successfully connected to the License Client on channel: "LicenseClient-admin" at "2026-12-04T04:08:29.0525468Z"
+[Licensing::Client] Error: Code 10 while verifying Licensing Client signature (process Id: 13468, path: "D:/CODE/Tuanjie Cowork/hub/LicensingClient/Tuanjie.Licensing.Client.exe")
+[Licensing::Module] Error: LicensingClient has failed validation; ignoring
+[Licensing::Client] Successfully send message: {"AuthorizationCheck":"Ewh6oyynBu/b7g==","messageType":"HandshakeRequest","protocolVersion":"1.12","userAgent":"TuanjieEditor/2022.3.62t18 (Windows; U; Windows NT 10.0; zh)","externalCorrelationId":"606100489937014333"} at 1796357309
+[Licensing::Client] Successfully receive message: {"protocolVersion":"1.12","sessionId":"d1dfbc82d36f4336b1b02471dd335993","context":{"DeviceName":"DESKTOP-5OJMM9A","DeviceModel":"System Product Name (ASUS)","PhysicalMemoryMB":"32581","SystemLanguageISO":"zh","ProcessorCount":"12","ProcessorType":"12th Gen Intel(R) Core(TM) i5-12400F","OperatingSystem":"Windows 10  (10.0.19045) 64bit","OperatingSystemNumeric":"1000","Legacy.MachineBinding1":"00331-10000-00001-AA541","Legacy.MachineBinding2":"4697A_27_33F932_20.0","Legacy.MachineBinding4":"U3lzdGVtIFNlcmlhbCBOdW1iZXI=","Legacy.MachineBinding5":"00:ff:6e:67:9a:08","EnvironmentUser":"admin","EnvironmentDomain":"DESKTOP-5OJMM9A","EnvironmentHostname":"DESKTOP-5OJMM9A"},"assemblyProductVersion":"1.14.0+3aa7f6b","machineId":"45m1v/t8M1kh0vkaGP6HsYbYfyE=","correlationId":"ab915f622d1d41ce992a315af6c04417","responseCode":200,"responseStatus":"Handshake successful","messageType":"HandshakeResponse"} at 1796357309
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.14.0+3aa7f6b
+  Session Id:              d1dfbc82d36f4336b1b02471dd335993
+  Correlation Id:          ab915f622d1d41ce992a315af6c04417
+  External correlation Id: 606100489937014333
+  Machine Id:              45m1v/t8M1kh0vkaGP6HsYbYfyE=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-admin" (connect: 0.00s, validation: 0.04s, handshake: 0.01s)
+[Licensing::IpcConnector] Successfully connected to the License Notification on channel: "LicenseClient-admin-notifications" at "2026-12-04T04:08:29.1075998Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully send message: {"AuthorizationCheck":"1Diunf5bDWrZQQ==","messageType":"UpdateLicenseRequest","AccessToken":"","OrgId":"","ProjectId":"","forceUpdateLicense":true} at 1796357309
+[Licensing::Client] Successfully receive message: {"responseCode":200,"responseStatus":"Licenses updated.","messageType":"UpdateLicenseResponse","authorizationCheck":"1Diunf5bDWrZQTsN4ZWQOvRd+bhw"} at 1796357309
+[Licensing::Client] Attempt to check time stamp (startTime: 1796357309, endTime: 1796357309)
+[Licensing::Client] Successfully updated license
+Built from 'tuanjie/1.11/staging' branch; Version is '2022.3.62t18 (89460cc452f5) revision 8996364'; Using compiler version '192829333'; Build Type 'Release'
+OS: 'Windows 10  (10.0.19045) 64bit Professional' Language: 'zh' Physical Memory: 32581 MB
+[Licensing::Client] Successfully send message: {"AuthorizationCheck":"Yq4zN1NbRVYFUw==","messageType":"EntitlementDetailsRequest","entitlementIds":["com.unity.editor.legacy.pro","com.unity.editor.headless"],"packageEntitlementIds":[],"includeCustomData":false} at 1796357309
+[Licensing::Client] Successfully receive message: {"entitlementGroups":[{"entitlementGroupId":"F4-E2XT-5VSV-J5DF-9N3P-VA7T","entitlementGroupIdHash":"9f08905b3a0d25923d117f55739e4b2263c07bfd","productName":"Unity Personal","productType":"TuanjieEditor","licenseType":"ULF","expiration":1796620109000,"matchedEntitlements":[{"entitlementId":"com.unity.editor.headless","isPackage":false,"count":1}]}],"responseCode":200,"responseStatus":"Found 1 entitlement groups and 0 free entitlements matching requested entitlement ids","messageType":"EntitlementDetailsResponse","authorizationCheck":"Yq4zN1NbRVYFUxd5DG6JmitJOS3R"} at 1796357309
+[Licensing::Client] Attempt to check time stamp (startTime: 1796357309, endTime: 1796357309)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Serial number assigned to: "F4-E2XT-5VSV-J5DF-9N3P-XXXX"
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1, IsPro: 0
+[Licensing::Client] Successfully send message: {"AuthorizationCheck":"Yq4zN1NbRVYFUw==","messageType":"EntitlementDetailsRequest","entitlementIds":["com.unity.editor.headless","com.unity.editor.ui"],"packageEntitlementIds":[],"includeCustomData":false} at 1796357309
+[Licensing::Client] Successfully receive message: {"entitlementGroups":[{"entitlementGroupId":"F4-E2XT-5VSV-J5DF-9N3P-VA7T","entitlementGroupIdHash":"9f08905b3a0d25923d117f55739e4b2263c07bfd","productName":"Unity Personal","productType":"TuanjieEditor","licenseType":"ULF","expiration":1796620109000,"matchedEntitlements":[{"entitlementId":"com.unity.editor.ui","isPackage":false,"count":1},{"entitlementId":"com.unity.editor.headless","isPackage":false,"count":1}]}],"responseCode":200,"responseStatus":"Found 1 entitlement groups and 0 free entitlements matching requested entitlement ids","messageType":"EntitlementDetailsResponse","authorizationCheck":"Yq4zN1NbRVYFUxd5DG6JmitJOS3R"} at 1796357309
+[Licensing::Client] Attempt to check time stamp (startTime: 1796357309, endTime: 1796357309)
+[Licensing::Client] Successfully resolved entitlement details
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t18\Editor\Tuanjie.exe
+-batchmode
+-quit
+-projectPath
+D:\CODE\sword
+-executeMethod
+Sword.Editor.DarkLightLabBuilder.BatchBuildAndCapture
+-logFile
+D:\CODE\sword\reports\2026-12-04-darklight.txt
+Successfully changed project path to: D:\CODE\sword
+D:/CODE/sword
+It looks like another Tuanjie instance is running with this project open.
+
+Multiple Tuanjie instances cannot open the same project.
+
+Project: D:/CODE/sword
+Fatal Error! It looks like another Tuanjie instance is running with this project open.
+
+Multiple Tuanjie instances cannot open the same project.
+
+Project: D:/CODE/sword
+Crash!!!
+SymInit: Symbol-SearchPath: '.;C:\Users\admin\.codely\Default;C:\Users\admin\.codely\Default\Library\BurstCache\JIT;C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t18\Editor;C:\Windows;C:\Windows\system32;', symOptions: 534, UserName: 'admin'
+OS-Version: 10.0.0
+C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t18\Editor\Tuanjie.exe:Tuanjie.exe (00007FF655B80000), size: 122761216 (result: 0), SymType: 'PDB', PDB: 'C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t18\Editor\Tuanjie_x64.pdb', fileVersion: 2022.3.62.17932
+C:\Windows\SYSTEM32\ntdll.dll:ntdll.dll (00007FFF5D990000), size: 2064384 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\ntdll.dll', fileVersion: 10.0.19041.6456
+C:\Windows\System32\KERNEL32.DLL:KERNEL32.DLL (00007FFF5D6D0000), size: 794624 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\KERNEL32.DLL', fileVersion: 10.0.19041.5915
+C:\Windows\System32\KERNELBASE.dll:KERNELBASE.dll (00007FFF5B4C0000), size: 3104768 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\KERNELBASE.dll', fileVersion: 10.0.19041.6280
+C:\Windows\System32\CRYPT32.dll:CRYPT32.dll (00007FFF5B850000), size: 1429504 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\CRYPT32.dll', fileVersion: 10.0.19041.6157
+C:\Windows\System32\ucrtbase.dll:ucrtbase.dll (00007FFF5B340000), size: 1048576 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\ucrtbase.dll', fileVersion: 10.0.19041.3636
+C:\Windows\System32\USER32.dll:USER32.dll (00007FFF5D7A0000), size: 1708032 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\USER32.dll', fileVersion: 10.0.19041.6456
+C:\Windows\System32\win32u.dll:win32u.dll (00007FFF5B020000), size: 139264 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\win32u.dll', fileVersion: 10.0.19041.6456
+C:\Windows\System32\GDI32.dll:GDI32.dll (00007FFF5D6A0000), size: 176128 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\GDI32.dll', fileVersion: 10.0.19041.6157
+C:\Windows\System32\gdi32full.dll:gdi32full.dll (00007FFF5B170000), size: 1150976 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\gdi32full.dll', fileVersion: 10.0.19041.6157
+C:\Windows\System32\msvcp_win.dll:msvcp_win.dll (00007FFF5B0D0000), size: 643072 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\msvcp_win.dll', fileVersion: 10.0.19041.3636
+C:\Windows\System32\ADVAPI32.dll:ADVAPI32.dll (00007FFF5C3C0000), size: 724992 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\ADVAPI32.dll', fileVersion: 10.0.19041.6328
+C:\Windows\System32\msvcrt.dll:msvcrt.dll (00007FFF5BA20000), size: 647168 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\msvcrt.dll', fileVersion: 7.0.19041.3636
+C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t18\Editor\etccompress.dll:etccompress.dll (00007FFECF3D0000), size: 5070848 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t18\Editor\etccompress.dll'
+C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t18\Editor\CMP_Compressonator.dll:CMP_Compressonator.dll (00007FFEECB80000), size: 757760 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t18\Editor\CMP_Compressonator.dll'
+C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t18\Editor\libfbxsdk.dll:libfbxsdk.dll (00007FFECF8B0000), size: 10215424 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t18\Editor\libfbxsdk.dll', fileVersion: 2020.2.0.0
+C:\Windows\System32\sechost.dll:sechost.dll (00007FFF5CE70000), size: 651264 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\sechost.dll', fileVersion: 10.0.19041.6328
+C:\Windows\System32\RPCRT4.dll:RPCRT4.dll (00007FFF5D460000), size: 1179648 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\RPCRT4.dll', fileVersion: 10.0.19041.6280
+C:\Windows\System32\bcrypt.dll:bcrypt.dll (00007FFF5B440000), size: 159744 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\bcrypt.dll', fileVersion: 10.0.19041.5369
+C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t18\Editor\ispc_texcomp.dll:ispc_texcomp.dll (00007FFED28F0000), size: 1826816 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t18\Editor\ispc_texcomp.dll'
+C:\Windows\System32\SHELL32.dll:SHELL32.dll (00007FFF5BB20000), size: 7798784 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\SHELL32.dll', fileVersion: 10.0.19041.6456
+C:\Windows\System32\SHLWAPI.dll:SHLWAPI.dll (00007FFF5D640000), size: 372736 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\SHLWAPI.dll', fileVersion: 10.0.19041.6392
+C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t18\Editor\compress_bc7e.dll:compress_bc7e.dll (00007FFED2790000), size: 1433600 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t18\Editor\compress_bc7e.dll'
+C:\Windows\System32\ole32.dll:ole32.dll (00007FFF5C710000), size: 1224704 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\ole32.dll', fileVersion: 10.0.19041.5915
+C:\Windows\System32\combase.dll:combase.dll (00007FFF5D100000), size: 3489792 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\combase.dll', fileVersion: 10.0.19041.6456
+C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t18\Editor\FreeImage.dll:FreeImage.dll (0000000180000000), size: 5783552 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t18\Editor\FreeImage.dll', fileVersion: 3.18.0.0
+C:\Windows\System32\IMM32.dll:IMM32.dll (00007FFF5D0D0000), size: 192512 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\IMM32.dll', fileVersion: 10.0.19041.6157
+C:\Windows\System32\WS2_32.dll:WS2_32.dll (00007FFF5CE00000), size: 438272 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\WS2_32.dll', fileVersion: 10.0.19041.3636
+C:\Windows\System32\SETUPAPI.dll:SETUPAPI.dll (00007FFF5C990000), size: 4653056 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\SETUPAPI.dll', fileVersion: 10.0.19041.5794
+C:\Windows\System32\cfgmgr32.dll:cfgmgr32.dll (00007FFF5B470000), size: 319488 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\cfgmgr32.dll', fileVersion: 10.0.19041.3996
+C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t18\Editor\WinPixEventRuntime.dll:WinPixEventRuntime.dll (00007FFF1AB00000), size: 45056 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t18\Editor\WinPixEventRuntime.dll', fileVersion: 1.0.1812.6001
+C:\Windows\System32\OLEAUT32.dll:OLEAUT32.dll (00007FFF5C840000), size: 839680 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\OLEAUT32.dll', fileVersion: 10.0.19041.3636
+C:\Windows\System32\WINTRUST.dll:WINTRUST.dll (00007FFF5B050000), size: 471040 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\WINTRUST.dll', fileVersion: 10.0.19041.6456
+C:\Windows\SYSTEM32\OPENGL32.dll:OPENGL32.dll (00007FFEF0670000), size: 1212416 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\OPENGL32.dll', fileVersion: 10.0.19041.5794
+C:\Windows\SYSTEM32\GLU32.dll:GLU32.dll (00007FFEF07A0000), size: 180224 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\GLU32.dll', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\IPHLPAPI.DLL:IPHLPAPI.DLL (00007FFF5A3B0000), size: 241664 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\IPHLPAPI.DLL', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\WINMM.dll:WINMM.dll (00007FFF4D3A0000), size: 159744 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\WINMM.dll', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\HID.DLL:HID.DLL (00007FFF59860000), size: 53248 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\HID.DLL', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\dwmapi.dll:dwmapi.dll (00007FFF58DC0000), size: 188416 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\dwmapi.dll', fileVersion: 10.0.19041.6157
+C:\Windows\SYSTEM32\WINHTTP.dll:WINHTTP.dll (00007FFF4B640000), size: 1089536 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\WINHTTP.dll', fileVersion: 10.0.19041.5794
+C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t18\Editor\SketchUpAPI.dll:SketchUpAPI.dll (00007FFECEAF0000), size: 9306112 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t18\Editor\SketchUpAPI.dll', fileVersion: 20.2.172.0
+C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t18\Editor\NativeProxyHelper.dll:NativeProxyHelper.dll (00007FFED25D0000), size: 1789952 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t18\Editor\NativeProxyHelper.dll'
+C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t18\Editor\GFSDK_Aftermath_Lib.x64.dll:GFSDK_Aftermath_Lib.x64.dll (00007FFECE550000), size: 5849088 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t18\Editor\GFSDK_Aftermath_Lib.x64.dll', fileVersion: 2.26.0.0
+C:\Windows\SYSTEM32\VERSION.dll:VERSION.dll (00007FFF55C00000), size: 40960 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\VERSION.dll', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\WSOCK32.dll:WSOCK32.dll (00007FFF55180000), size: 36864 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\WSOCK32.dll', fileVersion: 10.0.19041.1
+C:\Windows\SYSTEM32\MSVCP140.dll:MSVCP140.dll (00007FFF55760000), size: 655360 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\MSVCP140.dll', fileVersion: 14.52.37025.0
+C:\Windows\SYSTEM32\VCRUNTIME140.dll:VCRUNTIME140.dll (00007FFF55BC0000), size: 176128 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\VCRUNTIME140.dll', fileVersion: 14.52.37025.0
+C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t18\Editor\SketchUpCommonPreferences.dll:SketchUpCommonPreferences.dll (00007FFEED320000), size: 479232 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t18\Editor\SketchUpCommonPreferences.dll', fileVersion: 20.2.172.37
+C:\Windows\SYSTEM32\Secur32.dll:Secur32.dll (00007FFF49810000), size: 49152 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\Secur32.dll', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\VCRUNTIME140_1.dll:VCRUNTIME140_1.dll (00007FFF55BF0000), size: 53248 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\VCRUNTIME140_1.dll', fileVersion: 14.52.37025.0
+C:\Windows\SYSTEM32\MSWSOCK.DLL:MSWSOCK.DLL (00007FFF5A6D0000), size: 434176 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\MSWSOCK.DLL', fileVersion: 10.0.19041.5915
+C:\Windows\SYSTEM32\SSPICLI.DLL:SSPICLI.DLL (00007FFF5AED0000), size: 204800 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\SSPICLI.DLL', fileVersion: 10.0.19041.6328
+C:\Windows\SYSTEM32\MSASN1.dll:MSASN1.dll (00007FFF5ABE0000), size: 73728 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\MSASN1.dll', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\CRYPTBASE.DLL:CRYPTBASE.DLL (00007FFF5A8E0000), size: 49152 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\CRYPTBASE.DLL', fileVersion: 10.0.19041.3636
+C:\Windows\System32\bcryptPrimitives.dll:bcryptPrimitives.dll (00007FFF5B7C0000), size: 532480 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\bcryptPrimitives.dll', fileVersion: 10.0.19041.5007
+C:\Windows\SYSTEM32\kernel.appcore.dll:kernel.appcore.dll (00007FFF58DA0000), size: 73728 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\kernel.appcore.dll', fileVersion: 10.0.19041.3758
+C:\Windows\system32\uxtheme.dll:uxtheme.dll (00007FFF58AC0000), size: 647168 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\system32\uxtheme.dll', fileVersion: 10.0.19041.5794
+C:\Windows\SYSTEM32\dbghelp.dll:dbghelp.dll (00007FFF516B0000), size: 2101248 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\dbghelp.dll', fileVersion: 10.0.19041.5848
+C:\Windows\SYSTEM32\windows.storage.dll:windows.storage.dll (00007FFF590B0000), size: 8015872 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6456
+C:\Windows\SYSTEM32\Wldp.dll:Wldp.dll (00007FFF5A9E0000), size: 176128 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5794
+C:\Windows\System32\SHCORE.dll:SHCORE.dll (00007FFF5C2B0000), size: 708608 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5794
+C:\Windows\SYSTEM32\profapi.dll:profapi.dll (00007FFF5AF50000), size: 147456 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6033
+C:\Windows\SYSTEM32\CRYPTSP.dll:CRYPTSP.dll (00007FFF5A8C0000), size: 98304 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5856
+C:\Windows\system32\rsaenh.dll:rsaenh.dll (00007FFF59FF0000), size: 229376 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6093
+C:\Windows\System32\imagehlp.dll:imagehlp.dll (00007FFF5C290000), size: 118784 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\gpapi.dll:gpapi.dll (00007FFF59870000), size: 143360 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.4355
+C:\Windows\System32\cryptnet.dll:cryptnet.dll (00007FFF4CE50000), size: 200704 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\WINNSI.DLL:WINNSI.DLL (00007FFF56C80000), size: 45056 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\System32\NSI.dll:NSI.dll (00007FFF5BA10000), size: 32768 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\system32\IconCodecService.dll:IconCodecService.dll (00007FFF367C0000), size: 36864 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.1
+C:\Windows\SYSTEM32\WindowsCodecs.dll:WindowsCodecs.dll (00007FFF58800000), size: 1794048 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6456
+C:\Windows\System32\clbcatq.dll:clbcatq.dll (00007FFF5D580000), size: 692224 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 2001.12.10941.16384
+C:\Windows\System32\netprofm.dll:netprofm.dll (00007FFF474F0000), size: 258048 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.4355
+C:\Windows\System32\npmproxy.dll:npmproxy.dll (00007FFF43210000), size: 65536 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.4239
+
+========== OUTPUTTING STACK TRACE ==================
+
+0x00007FFF5B4E5369 (KERNELBASE) RaiseException
+0x00007FF658A9F0F0 (Tuanjie) EditorMonoConsole::LogToConsoleImplementation
+0x00007FF658A9FADC (Tuanjie) EditorMonoConsole::LogToConsoleImplementation
+0x00007FF6598989AF (Tuanjie) DebugStringToFilePostprocessedStacktrace
+0x00007FF65989810A (Tuanjie) DebugStringToFile
+0x00007FF658C3A557 (Tuanjie) HandleProjectAlreadyOpenInAnotherInstance
+0x00007FF658C3CAEC (Tuanjie) Application::InitializeProject
+0x00007FF65911A89A (Tuanjie) WinMain
+0x00007FF65A7ACE1E (Tuanjie) __scrt_common_main_seh
+0x00007FFF5D6E7374 (KERNEL32) BaseThreadInitThunk
+0x00007FFF5D9DCC91 (ntdll) RtlUserThreadStart
+
+========== END OF STACKTRACE ===========
+
+A crash has been intercepted by the crash handler. For call stack and other details, see the latest crash report generated in:
+ * C:/Users/admin/AppData/Local/Temp/Tuanjie/Editor/Crashes

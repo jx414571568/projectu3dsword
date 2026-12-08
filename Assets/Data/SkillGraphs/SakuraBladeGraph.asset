@@ -1,0 +1,379 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7fa3bdd0151e7e46bf6a72ecd805970, type: 3}
+  m_Name: SakuraBladeGraph
+  m_EditorClassIdentifier: 
+  nodes:
+  - guid: 573e92ccd7a540888be0644c32c0327e
+    type: 0
+    x: 60
+    y: 140
+    expanded: 1
+    triggerType: 0
+    tapThreshold: 0.25
+    layerGate: 2
+    action:
+      actionType: 1
+      damage: 100
+      minDistance: 450
+      maxDistance: 800
+      chargeFullTime: 0.15
+      chargeCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 1
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 1
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      layerCost: 1
+    module: {fileID: 0}
+    role: 1
+    statMods: []
+  - guid: a3c998d1cef543009b8bc82a49003b6b
+    type: 0
+    x: 59.036453
+    y: 311.69263
+    expanded: 1
+    triggerType: 1
+    tapThreshold: 0.25
+    layerGate: 2
+    action:
+      actionType: 1
+      damage: 100
+      minDistance: 450
+      maxDistance: 800
+      chargeFullTime: 0.15
+      chargeCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 1
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 1
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      layerCost: 1
+    module: {fileID: 0}
+    role: 1
+    statMods: []
+  - guid: 768331a7d14d45508f5f61495ed7a178
+    type: 0
+    x: 60
+    y: 500
+    expanded: 1
+    triggerType: 2
+    tapThreshold: 0.25
+    layerGate: 2
+    action:
+      actionType: 1
+      damage: 100
+      minDistance: 450
+      maxDistance: 800
+      chargeFullTime: 0.15
+      chargeCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 1
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 1
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      layerCost: 1
+    module: {fileID: 0}
+    role: 1
+    statMods: []
+  - guid: d0c3fc03116f47168d84bc84fa02bf10
+    type: 1
+    x: 430
+    y: 110
+    expanded: 1
+    triggerType: 0
+    tapThreshold: 0.25
+    layerGate: 2
+    action:
+      actionType: 1
+      damage: 100
+      minDistance: 400
+      maxDistance: 550
+      chargeFullTime: 0.12
+      chargeCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 1
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 1
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      layerCost: 1
+    module: {fileID: 0}
+    role: 1
+    statMods: []
+  - guid: 8e15811bdbe540faab63d73de1095950
+    type: 1
+    x: 430
+    y: 297.7299
+    expanded: 1
+    triggerType: 0
+    tapThreshold: 0.25
+    layerGate: 2
+    action:
+      actionType: 1
+      damage: 100
+      minDistance: 500
+      maxDistance: 700
+      chargeFullTime: 0.12
+      chargeCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 1
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 1
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      layerCost: 1
+    module: {fileID: 0}
+    role: 1
+    statMods: []
+  - guid: 8bd5227eed7443a3adbdc1700f75de3d
+    type: 1
+    x: 430
+    y: 490
+    expanded: 1
+    triggerType: 0
+    tapThreshold: 0.25
+    layerGate: 2
+    action:
+      actionType: 1
+      damage: 100
+      minDistance: 550
+      maxDistance: 800
+      chargeFullTime: 0.12
+      chargeCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 1
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 1
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      layerCost: 1
+    module: {fileID: 0}
+    role: 1
+    statMods: []
+  - guid: f371f1060e9d4f1c95bedee88827b59a
+    type: 2
+    x: 992.7092
+    y: 302.05716
+    expanded: 1
+    triggerType: 0
+    tapThreshold: 0.25
+    layerGate: 2
+    action:
+      actionType: 1
+      damage: 100
+      minDistance: 450
+      maxDistance: 800
+      chargeFullTime: 0.15
+      chargeCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 1
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 1
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      layerCost: 1
+    module: {fileID: 11400000, guid: 2b1882d3bf29c174790ba426a6187a17, type: 2}
+    role: 1
+    statMods: []
+  - guid: 942c9056052546fb91cffd55d9ceb8d4
+    type: 2
+    x: 825.2661
+    y: 87.94951
+    expanded: 1
+    triggerType: 0
+    tapThreshold: 0.25
+    layerGate: 2
+    action:
+      actionType: 1
+      damage: 100
+      minDistance: 450
+      maxDistance: 800
+      chargeFullTime: 0.15
+      chargeCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 1
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 1
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      layerCost: 1
+    module: {fileID: 11400000, guid: 63e1798dcb5a43d4d982a81366620fdb, type: 2}
+    role: 0
+    statMods: []
+  edges:
+  - fromGuid: 573e92ccd7a540888be0644c32c0327e
+    fromPort: out
+    toGuid: d0c3fc03116f47168d84bc84fa02bf10
+  - fromGuid: a3c998d1cef543009b8bc82a49003b6b
+    fromPort: out
+    toGuid: 8e15811bdbe540faab63d73de1095950
+  - fromGuid: 768331a7d14d45508f5f61495ed7a178
+    fromPort: out
+    toGuid: 8bd5227eed7443a3adbdc1700f75de3d
+  - fromGuid: 8e15811bdbe540faab63d73de1095950
+    fromPort: bullet
+    toGuid: f371f1060e9d4f1c95bedee88827b59a
+  - fromGuid: d0c3fc03116f47168d84bc84fa02bf10
+    fromPort: bullet
+    toGuid: 942c9056052546fb91cffd55d9ceb8d4
+  - fromGuid: d0c3fc03116f47168d84bc84fa02bf10
+    fromPort: enemy
+    toGuid: 942c9056052546fb91cffd55d9ceb8d4
+  - fromGuid: d0c3fc03116f47168d84bc84fa02bf10
+    fromPort: destructible
+    toGuid: 942c9056052546fb91cffd55d9ceb8d4
+  - fromGuid: d0c3fc03116f47168d84bc84fa02bf10
+    fromPort: solid
+    toGuid: 942c9056052546fb91cffd55d9ceb8d4
+  - fromGuid: d0c3fc03116f47168d84bc84fa02bf10
+    fromPort: end
+    toGuid: 942c9056052546fb91cffd55d9ceb8d4

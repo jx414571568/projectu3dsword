@@ -1,0 +1,145 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e70a51ac8235134d963d0f987c4ddf1, type: 3}
+  m_Name: Campaign_Arena_Encounter
+  m_EditorClassIdentifier: 
+  enemies:
+  - prefab: {fileID: 6177533346896849373, guid: 673ef5eb0bdc4524fb76f0b305fdb08d,
+      type: 3}
+    name: W_A_Chaser_0
+    xz: {x: -18, y: -3}
+    hp: 100
+  - prefab: {fileID: 6177533346896849373, guid: 673ef5eb0bdc4524fb76f0b305fdb08d,
+      type: 3}
+    name: W_A_Chaser_1
+    xz: {x: -14, y: 4.5}
+    hp: 100
+  - prefab: {fileID: 4517309047743949497, guid: 29b7601422c98d04486048787ecbcd43,
+      type: 3}
+    name: W_A_Sentry_0
+    xz: {x: -9, y: -4.5}
+    hp: 100
+  - prefab: {fileID: 6177533346896849373, guid: 673ef5eb0bdc4524fb76f0b305fdb08d,
+      type: 3}
+    name: W_A_Chaser_3
+    xz: {x: -4, y: 5}
+    hp: 100
+  - prefab: {fileID: 6177533346896849373, guid: 673ef5eb0bdc4524fb76f0b305fdb08d,
+      type: 3}
+    name: W_A_Chaser_4
+    xz: {x: 1.5, y: -3.5}
+    hp: 100
+  - prefab: {fileID: 5290853641094931838, guid: 69ecaa58a627fc6459d2934626776f30,
+      type: 3}
+    name: W_A_Bomber_0
+    xz: {x: 7, y: 4.5}
+    hp: 100
+  - prefab: {fileID: 6177533346896849373, guid: 673ef5eb0bdc4524fb76f0b305fdb08d,
+      type: 3}
+    name: W_A_Chaser_6
+    xz: {x: 12, y: -4}
+    hp: 100
+  - prefab: {fileID: 6177533346896849373, guid: 673ef5eb0bdc4524fb76f0b305fdb08d,
+      type: 3}
+    name: W_A_Chaser_7
+    xz: {x: 17, y: 4}
+    hp: 100
+  - prefab: {fileID: 6177533346896849373, guid: 673ef5eb0bdc4524fb76f0b305fdb08d,
+      type: 3}
+    name: W_A_Chaser_8
+    xz: {x: -21, y: 6.5}
+    hp: 100
+  - prefab: {fileID: 4517309047743949497, guid: 29b7601422c98d04486048787ecbcd43,
+      type: 3}
+    name: W_A_Sentry_1
+    xz: {x: -16.8, y: 7}
+    hp: 100
+  - prefab: {fileID: 1259273751453342180, guid: 2362e20bfc9faf843af7ad9b91a158ee,
+      type: 3}
+    name: W_A_Turret_0
+    xz: {x: -13, y: -1}
+    hp: 100
+  - prefab: {fileID: 1259273751453342180, guid: 2362e20bfc9faf843af7ad9b91a158ee,
+      type: 3}
+    name: W_A_Turret_1
+    xz: {x: -5, y: -6.2}
+    hp: 100
+  - prefab: {fileID: 1259273751453342180, guid: 2362e20bfc9faf843af7ad9b91a158ee,
+      type: 3}
+    name: W_A_Turret_2
+    xz: {x: 6.5, y: 6.2}
+    hp: 100
+  - prefab: {fileID: 1259273751453342180, guid: 2362e20bfc9faf843af7ad9b91a158ee,
+      type: 3}
+    name: W_A_Turret_3
+    xz: {x: 10.5, y: -6.6}
+    hp: 100
+  - prefab: {fileID: 1259273751453342180, guid: 2362e20bfc9faf843af7ad9b91a158ee,
+      type: 3}
+    name: W_A_Turret_4
+    xz: {x: 18, y: 0}
+    hp: 100
+  - prefab: {fileID: 6177533346896849373, guid: 673ef5eb0bdc4524fb76f0b305fdb08d,
+      type: 3}
+    name: N_B_Chaser_0
+    xz: {x: -21.5, y: 10.5}
+    hp: 100
+  - prefab: {fileID: 6177533346896849373, guid: 673ef5eb0bdc4524fb76f0b305fdb08d,
+      type: 3}
+    name: N_B_Chaser_1
+    xz: {x: -13.5, y: 11.2}
+    hp: 100
+  - prefab: {fileID: 6177533346896849373, guid: 673ef5eb0bdc4524fb76f0b305fdb08d,
+      type: 3}
+    name: N_B_Chaser_2
+    xz: {x: -18, y: 15.5}
+    hp: 100
+  - prefab: {fileID: 4660037998978186409, guid: 0ab89ef3e2ff3204daea61820b76e840,
+      type: 3}
+    name: N_B_Hulk_0
+    xz: {x: -11, y: 16.5}
+    hp: 200
+  - prefab: {fileID: 6177533346896849373, guid: 673ef5eb0bdc4524fb76f0b305fdb08d,
+      type: 3}
+    name: N_B_Chaser_4
+    xz: {x: -22.5, y: 18.5}
+    hp: 100
+  - prefab: {fileID: 6177533346896849373, guid: 673ef5eb0bdc4524fb76f0b305fdb08d,
+      type: 3}
+    name: N_B_Chaser_5
+    xz: {x: -14, y: 21}
+    hp: 100
+  - prefab: {fileID: 5290853641094931838, guid: 69ecaa58a627fc6459d2934626776f30,
+      type: 3}
+    name: N_B_Bomber_0
+    xz: {x: -10.5, y: 19}
+    hp: 100
+  - prefab: {fileID: 1259273751453342180, guid: 2362e20bfc9faf843af7ad9b91a158ee,
+      type: 3}
+    name: N_B_Turret_0
+    xz: {x: -17, y: 14.5}
+    hp: 100
+  - prefab: {fileID: 1259273751453342180, guid: 2362e20bfc9faf843af7ad9b91a158ee,
+      type: 3}
+    name: N_B_Turret_1
+    xz: {x: -12, y: 19.5}
+    hp: 100
+  - prefab: {fileID: 1259273751453342180, guid: 2362e20bfc9faf843af7ad9b91a158ee,
+      type: 3}
+    name: N_B_Turret_2
+    xz: {x: -20, y: 22.8}
+    hp: 100
+  - prefab: {fileID: 9203989589725583897, guid: 8788e5d045ac11e41862da231ced3f8d,
+      type: 3}
+    name: N_B_Siege_0
+    xz: {x: -9.8, y: 22.4}
+    hp: 200

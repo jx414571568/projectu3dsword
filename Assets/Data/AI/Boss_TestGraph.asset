@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2994386e3b814e3eb292d72cd5b81f00, type: 3}
+  m_Name: Boss_TestGraph
+  m_EditorClassIdentifier: 
+  entryId: chase
+  nodes:
+  - id: chase
+    title: "\u8FFD\u51FB"
+    position: {x: 0, y: 0}
+    action: 1
+    moveSpeed: 4.2
+    range: 2
+    damage: 10
+    windup: 0.4
+    interval: 1.2
+    projectileSpeed: 13
+    projectileLifetime: 7
+    requireLineOfSight: 1
+    abilities: []
+    requestWorldFlow: 0
+    worldFlow: 1
+    flowPriority: 10
+  - id: melee
+    title: "\u8FD1\u6218"
+    position: {x: 0, y: 0}
+    action: 2
+    moveSpeed: 0
+    range: 1.9
+    damage: 100
+    windup: 0.3
+    interval: 1.1
+    projectileSpeed: 13
+    projectileLifetime: 7
+    requireLineOfSight: 1
+    abilities: []
+    requestWorldFlow: 0
+    worldFlow: 1
+    flowPriority: 10
+  transitions:
+  - from: chase
+    to: melee
+    condition: 1
+    threshold: 2
+    script: {fileID: 0}
+  - from: melee
+    to: chase
+    condition: 2
+    threshold: 2.5
+    script: {fileID: 0}

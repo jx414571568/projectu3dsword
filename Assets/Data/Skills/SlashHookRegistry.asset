@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98e564136f3a06d4da21d2a3fc45f005, type: 3}
+  m_Name: SlashHookRegistry
+  m_EditorClassIdentifier: 
+  hooks:
+  - hook: 0
+    id: bullet-hit
+    displayName: "\u65A9\u788E\u5B50\u5F39"
+    graphPort: bullet
+    moduleBaseType: BulletHitModule
+  - hook: 1
+    id: enemy-hit
+    displayName: "\u547D\u4E2D\u654C\u4EBA"
+    graphPort: enemy
+    moduleBaseType: EnemyHitModule
+  - hook: 2
+    id: destructible-hit
+    displayName: "\u547D\u4E2D\u53EF\u7834\u574F\u7269"
+    graphPort: destructible
+    moduleBaseType: DestructibleHitModule
+  - hook: 3
+    id: solid-hit
+    displayName: "\u547D\u4E2D\u5899\u4F53"
+    graphPort: solid
+    moduleBaseType: SolidHitModule
+  - hook: 4
+    id: slash-end
+    displayName: "\u65A9\u51FB\u7EC8\u70B9"
+    graphPort: end
+    moduleBaseType: SlashEndModule

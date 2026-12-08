@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: GroundScarDigital
+  m_Shader: {fileID: 4800000, guid: 6a67bbeb3da8d1944802e462c6d103d4, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _Aspect: 17
+    - _CellU: 56
+    - _CellV: 3
+    - _DataCellsV: 4
+    - _DataDensity: 0.38
+    - _DataStrength: 1
+    - _DigitStrength: 1.2
+    - _EdgeSoft: 0.04
+    - _Erode: 0
+    - _ErrorChance: 0.1
+    - _GlitchAmount: 1
+    - _GlitchShift: 0.1
+    - _GlitchSplit: 0.035
+    - _Jitter: 0.22
+    - _PeakU: 0.66
+    - _Scan: 0.12
+    - _ScanSpeed: 0.45
+    - _Seed: 0
+    - _Softness: 0.08
+    m_Colors:
+    - _DataColor: {r: 0.35, g: 1.5, b: 1.8, a: 1}
+    - _ErrorColor: {r: 3.2, g: 0.12, b: 0.08, a: 1}
+    - _GlitchColor: {r: 2, g: 2, b: 2.1, a: 1}
+    - _ScarColor: {r: 1.05, g: 1.05, b: 1.09, a: 1}
+  m_BuildTextureStacks: []

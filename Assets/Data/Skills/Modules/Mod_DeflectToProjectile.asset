@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3b8f0d7408a72947911e745af0d1679, type: 3}
+  m_Name: Mod_DeflectToProjectile
+  m_EditorClassIdentifier: 
+  displayName: "\u65A9\u788E\u5B50\u5F39\xB7\u5316\u6A31\u82B1\u5F39"
+  description: "\u65A9\u788E\u654C\u65B9\u80FD\u91CF\u5F39\u7684\u77AC\u95F4\uFF0C\u5F39\u4F53\u5316\u4F5C\u5DF1\u65B9\u6295\u5C04\u7269\u6CBF\u5200\u7EBF\u98DE\u51FA\u3002"
+  speed: 16.9
+  damage: 1
+  lifetime: 3

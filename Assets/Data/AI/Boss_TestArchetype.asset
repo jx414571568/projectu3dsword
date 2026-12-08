@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d9e93e9fa529184ca70abcfdc192083, type: 3}
+  m_Name: Boss_TestArchetype
+  m_EditorClassIdentifier: 
+  mode: 1
+  graph: {fileID: 11400000, guid: db17919fceeb9b242809716b1590ed24, type: 2}
+  useVision: 1
+  visionRange: 14
+  visionAngle: 120
+  detectTime: 0.2
+  loseSightGrace: 2
+  nearSenseRadius: 1.5
+  eyeHeight: 0.9
+  useHearing: 0
+  hearingRadius: 6
+  hearingSensitivity: 0.3
+  useCall: 0
+  callRadius: 10
+  callCooldown: 3
+  callChainDepth: 1
+  doPatrol: 1
+  patrolSpeed: 1.6
+  patrolRadius: 4
+  doChase: 1
+  chaseSpeed: 3.6
+  chaseGiveUpFactor: 1.3
+  doMelee: 1
+  meleeDamage: 100
+  meleeRange: 1.7
+  meleeWindup: 0.45
+  meleeInterval: 1.2
+  doShoot: 0
+  shootDamage: 100
+  shootRange: 16
+  shootInterval: 1.7
+  bulletSpeed: 13
+  bulletLifetime: 7
+  shootRequireLineOfSight: 1
+  doExplode: 0
+  coreDamage: 300
+  edgeDamage: 100
+  coreRadius: 2
+  edgeRadius: 4
+  scatterBullets: 5

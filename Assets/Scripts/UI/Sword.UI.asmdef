@@ -1,0 +1,16 @@
+{
+    "name": "Sword.UI",
+    "rootNamespace": "Sword.UI",
+    "references": [
+        "Sword.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

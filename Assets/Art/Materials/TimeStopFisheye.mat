@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: TimeStopFisheye
+  m_Shader: {fileID: 4800000, guid: c3a07a5bb9cbbd147883408b02536cd7, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _BarrelAmount: 0
+    - _BaseBlend: 0
+    - _CrackCount: 26
+    - _CrackInDepth: 0.12
+    - _CrackJitterSpeed: 2.5
+    - _CrackOutFade: 2.5
+    - _CrackStrength: 0
+    - _DarkAmount: 0.7
+    - _DesatAmount: 0.95
+    - _EdgeFull: 0.96
+    - _EdgeStart: 0.88
+    - _GhostAmount: 0.12
+    - _GlowStrength: 0.06
+    - _HexBlinkSpeed: 3
+    - _HexFlowCycles: 1.5
+    - _HexScale: 10
+    - _HexStrength: 0.75
+    - _HexWidth: 0.06
+    - _PulseAmount: 0.12
+    - _PulseSpeed: 3
+    - _RingStrength: 0
+    - _RingWidth: 0.003
+    - _RippleInward: 1
+    - _RippleSharp: 3.5
+    - _RippleSpeed: 1.5
+    - _RippleStrength: 0
+    - _RippleWaves: 2
+    - _TintBlend: 0.5
+    - _ZoomAmount: 0
+    m_Colors:
+    - _BaseCol: {r: 0.016, g: 0.085, b: 0.105, a: 1}
+    - _TintCol: {r: 0.1, g: 1.3, b: 1.45, a: 1}
+  m_BuildTextureStacks: []

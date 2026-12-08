@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 060b9d103fd6d784eb9ab77b42c22334, type: 3}
+  m_Name: Char_KAGE
+  m_EditorClassIdentifier: 
+  displayName: "\u5F71 KAGE"
+  description: "\u6FC0\u8FDB\u578B\u3002\u9759\u6B62\u4E5F\u6709\u5FAE\u6D41\u2014\u2014\u53D1\u5446\u6709\u4EE3\u4EF7\uFF1B\u79FB\u52A8\u65F6\u4E16\u754C\u98DE\u5FEB\uFF0C\u9AD8\u98CE\u9669\u9AD8\u8282\u594F\u3002"
+  idleFlowRate: 0.05
+  chargingFlowRate: 0.25
+  movingFlowRate: 1.5
+  moveSpeed: 12.5
+  turnSpeed: 900
+  visualPrefab: {fileID: 0}

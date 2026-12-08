@@ -1,0 +1,20 @@
+{
+    "name": "Sword.Editor",
+    "rootNamespace": "Sword.Editor",
+    "references": [
+        "Sword.Core",
+        "Sword.Presentation",
+        "Sword.UI"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

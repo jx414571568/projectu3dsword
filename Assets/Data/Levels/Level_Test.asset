@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5c812634c0a0f540bc432b94d1b4827, type: 3}
+  m_Name: Level_Test
+  m_EditorClassIdentifier: 
+  displayName: "\u6D4B\u8BD5\u5173\u5361"
+  description: "\u4E24\u6CE2\u5404\u4E8C\u7684\u5C0F\u623F\u95F4\uFF1A\u56DE\u653E/\u53D7\u51FB\u6846\u5FEB\u901F\u8FED\u4EE3\u4E13\u7528\u3002"
+  scenePath: Assets/Scenes/Levels/Campaign_Test.unity
+  sceneName: Campaign_Test
+  cameraProfile: {fileID: 11400000, guid: 126ef02036656134ea8a6bfec3fa7ffc, type: 2}
+  gravityProfile: {fileID: 11400000, guid: e347050b0abca704091820acfac62c85, type: 2}
+  spawnPoint: {x: -5.5, y: 1, z: 0}
+  spawnYaw: 90

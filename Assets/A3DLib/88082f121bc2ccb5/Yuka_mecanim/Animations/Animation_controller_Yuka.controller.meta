@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: a70dc0949d9149089609b3f145259946
+timeCreated: 1430547008
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 44459
+  packageName: Yuka
+  packageVersion: 2.0
+  assetPath: Assets/Suriyun/Yuka/Animations_Yuka/Animation_controller_Yuka.controller
+  uploadId: 583961

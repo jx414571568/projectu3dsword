@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: f05268847e43474cbe59dafc881a88d7
+timeCreated: 1449245916
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 44459
+  packageName: Yuka
+  packageVersion: 2.0
+  assetPath: Assets/Suriyun/Yuka/Prefab/Yuka_mecanim.prefab
+  uploadId: 583961
