@@ -106,10 +106,10 @@ const DATA = {
       goal: "把 Core 中残留的渲染对象创建迁出。风险高，必须先锁住碰撞行为。",
       archived: false,
       tasks: [
-        { p:"P0", status:"todo", title:"前置：为子弹/碎块碰撞参数补测试基线",
-          desc:"记录 EnemyBullet、PlayerProjectile、DebrisSpawner 的 Collider 尺寸、localScale、命中结果，作为迁移前基线。" },
+        { p:"P0", status:"done", title:"前置：为子弹/碎块碰撞参数补测试基线",
+          desc:"docs/review/S3-CollisionBaseline.zh-CN.md。实测关键：SphereCollider 非均匀缩放按最大轴取半径——敌弹视觉 0.18 但碰撞球 0.5，投射物视觉 0.16 但碰撞球 0.45；碎块 BoxCollider 随轴向缩放。" },
         { p:"P1", status:"todo", title:"2B2 子弹/碎块 CreatePrimitive 外壳下沉",
-          desc:"CreatePrimitive 同时生成 Collider，拉长弹体依赖标准几何。须在基线测试通过后再做，并需编辑器内物理回归。" },
+          desc:"CreatePrimitive 同时生成 Collider，拉长弹体依赖标准几何。须按基线保持碰撞尺寸/层/刚体参数/owner 忽略，并做 Play Mode 命中冒烟。" },
       ]
     }
   ],
