@@ -6,19 +6,26 @@
 <title>SWORD Sprint 看板</title>
 <style>
   :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2330; --mute:#6b7280; --line:#e3e6eb;
-          --p0:#dc2626; --p1:#d97706; --p2:#2563eb; --done:#16a34a; }
+          --p0:#dc2626; --p1:#d97706; --p2:#2563eb; --done:#16a34a; --bug:#9333ea; }
   * { box-sizing: border-box; }
   body { margin:0; font:14px/1.6 -apple-system,"Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); }
-  header { padding:20px 28px; background:#fff; border-bottom:1px solid var(--line); }
-  header h1 { margin:0 0 4px; font-size:20px; }
-  header .meta { color:var(--mute); font-size:13px; }
-  main { padding:20px 28px; }
-  .sprint { margin-bottom:28px; }
-  .sprint h2 { font-size:16px; margin:0 0 4px; }
-  .sprint .goal { color:var(--mute); margin-bottom:12px; }
+  header { padding:18px 28px 0; background:#fff; border-bottom:1px solid var(--line); }
+  header h1 { margin:0 0 2px; font-size:20px; }
+  header .meta { color:var(--mute); font-size:13px; margin-bottom:12px; }
+  nav { display:flex; gap:4px; flex-wrap:wrap; }
+  nav button { appearance:none; border:1px solid var(--line); border-bottom:none; background:#eef0f4;
+               color:var(--mute); font:inherit; font-weight:600; padding:8px 16px; border-radius:6px 6px 0 0;
+               cursor:pointer; }
+  nav button:hover { background:#e6e9ef; }
+  nav button.active { background:#fff; color:var(--ink); box-shadow:inset 0 3px 0 var(--p2); }
+  nav button.bugtab.active { box-shadow:inset 0 3px 0 var(--bug); }
+  nav button .count { font-weight:400; color:var(--mute); margin-left:6px; font-size:12px; }
+  main { padding:20px 28px 40px; }
+  .sprint-head h2 { font-size:16px; margin:0 0 4px; }
+  .sprint-head .goal { color:var(--mute); margin-bottom:12px; }
   .cols { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
   .col { background:#eceef2; border-radius:8px; padding:10px; min-height:120px; }
-  .col h3 { margin:2px 4px 10px; font-size:13px; color:var(--mute); text-transform:uppercase; letter-spacing:.04em; }
+  .col h3 { margin:2px 4px 10px; font-size:13px; color:var(--mute); letter-spacing:.04em; }
   .card { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--p2);
           border-radius:6px; padding:10px 12px; margin-bottom:8px; }
   .card.p0 { border-left-color:var(--p0); }
@@ -27,99 +34,216 @@
   .card.done { border-left-color:var(--done); opacity:.75; }
   .card .title { font-weight:600; margin-bottom:4px; }
   .card .desc { color:var(--mute); font-size:13px; }
+  .card .id { font-family:ui-monospace,Consolas,monospace; font-size:12px; color:var(--mute); margin-right:6px; }
   .tag { display:inline-block; font-size:11px; padding:1px 6px; border-radius:4px; margin-right:6px;
          background:#e5e7eb; color:#374151; font-weight:600; }
   .tag.p0 { background:#fee2e2; color:var(--p0); }
   .tag.p1 { background:#fef3c7; color:var(--p1); }
   .tag.p2 { background:#dbeafe; color:var(--p2); }
   .tag.done { background:#dcfce7; color:var(--done); }
+  .tag.bug { background:#f3e8ff; color:var(--bug); }
   .empty { color:#9ca3af; font-size:13px; padding:8px; }
-  .legend { color:var(--mute); font-size:12px; margin-top:6px; }
+  .legend { color:var(--mute); font-size:12px; margin-top:14px; line-height:1.8; }
+  .arch-row { background:#fff; border:1px solid var(--line); border-radius:6px; padding:10px 12px;
+              margin-bottom:8px; display:flex; justify-content:space-between; gap:12px; align-items:baseline; }
+  .arch-row .name { font-weight:600; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); font-size:13px; }
+  th { background:#f1f3f6; color:var(--mute); font-weight:600; }
+  tr:last-child td { border-bottom:none; }
 </style>
 </head>
 <body>
 <header>
   <h1>SWORD · Sprint 看板</h1>
-  <div class="meta">数据来源：docs/sprint/board.html 内嵌 · 最近更新 2026-12-08 · 优先级 P0 紧急 / P1 重要 / P2 常规</div>
+  <div class="meta">数据源：本文件内的 <code>DATA</code> 对象 · 修改后提交到 Git 即可发布</div>
+  <nav id="tabs"></nav>
 </header>
 <main id="app"></main>
 
 <script>
-// 数据单一来源：修改任务只改这里。status: todo | doing | done
-const SPRINTS = [
-  {
-    id: "S1",
-    name: "Sprint 1 · 收尾重构与工具链稳定",
-    goal: "把本轮已动手的重构收口，并让批处理验证不再产生资产噪音。",
-    tasks: [
-      { p:"P0", status:"done",  title:"统一实体注册表，去掉运行时全场景扫描",
-        desc:"EnemyBullet.Live 注册表替代 PlayerHealth 热路径扫描；ReplayDirector 保留全量扫描（需含失活实体）。BatchVerify 全 PASS。" },
-      { p:"P0", status:"done",  title:"BatchVerify 不再每次重写敌人类型标记",
-        desc:"根因：标记材质用 Object 引用比较，预制体往返后误判为不同。改为按资产路径判等。两次连续运行第二次 0 次重写。" },
-      { p:"P0", status:"done",  title:"提交 4 个敌人预制体的收敛结果",
-        desc:"已随提交 4e18716 入库（仅 6 行 m_Materials GUID 收敛）。提交前 BatchVerify：退出码 0、error CS 0、0 次重写、自检全 PASS。" },
-      { p:"P1", status:"done",  title:"2B1 切片渲染下沉：编辑器视觉验证",
-        desc:"ShatterVisualFactory.AttachMeshVisual + SliceSpawner 经工厂创建，已随 4e18716 提交。用户在编辑器内确认切片效果 OK。" },
-      { p:"P1", status:"done",  title:"处理 Char_RIN.asset 与角色未提交改动",
-        desc:"已封存至 stash@{0}（wip-character-itsuki-rin-2026-12-08）：Itsuki 材质、Char_RIN.asset、CharacterConfig.cs、CharacterVisualSpawner.cs。恢复用 git stash pop。" },
-      { p:"P2", status:"done",  title:"核查 SliceSpawner.cs「乱码注释」（已关闭：无需修复）",
-        desc:"核实：全部 .cs 为合法 UTF-8；SliceSpawner 63 行中文注释解码正常，无 U+FFFD。所谓乱码是终端按 GB2312 回退解码的显示错误，非文件损坏。不做任何替换。" },
-    ]
-  },
-  {
-    id: "S2",
-    name: "Sprint 2 · 结构整理（暂缓项）",
-    goal: "降低大文件与职责耦合，为后续功能让路。全部为结构改动，不改玩法行为。",
-    tasks: [
-      { p:"P1", status:"done", title:"拆分 CampaignAssetGenerator 为三个 partial 文件",
-        desc:"已提交 f55f5c7：.cs（编排/常量/辅助）、.Assets.cs、.Scene.cs。45 成员与 38 常量逐一比对无差异；BatchVerify 退出码 0、error CS 0、全部自检 PASS，连续运行 0 次重写。过程中遗漏常量区导致 856 个编译错误，已补回并重验。" },
-      { p:"P2", status:"done", title:"回放导演拆分评估（ReplayDirector 429 行）",
-        desc:"评估文档 docs/review/ReplayDirector-Split.zh-CN.md。结论：暂缓拆分（时序与共享游标耦合、回归面大）。可安全先做：SampleTrack、HideAll 搬迁。不应同轮拆 ReplayFlow 与 FireEvents。" },
-    ]
-  },
-  {
-    id: "S3",
-    name: "Sprint 3 · 高风险下沉（暂缓项）",
-    goal: "把 Core 中残留的渲染对象创建迁出。风险高，必须先锁住碰撞行为。",
-    tasks: [
-      { p:"P0", status:"todo", title:"前置：为子弹/碎块碰撞参数补测试",
-        desc:"记录 EnemyBullet、PlayerProjectile、DebrisSpawner 的 Collider 尺寸、localScale、命中结果，作为迁移前的基线。" },
-      { p:"P1", status:"todo", title:"2B2 子弹/碎块 CreatePrimitive 外壳下沉",
-        desc:"CreatePrimitive 同时生成 Collider，拉长弹体依赖标准几何。须在基线测试通过后再做，并需编辑器内物理回归。" },
-    ]
-  }
-];
+// ============================================================
+// 唯一数据源：改这里即可。status: todo | doing | done
+// archived: true 的 sprint / 任务会移到「归档」标签页
+// ============================================================
+const DATA = {
+  sprints: [
+    {
+      id: "S1",
+      name: "Sprint 1 · 收尾重构与工具链稳定",
+      goal: "把本轮已动手的重构收口，并让批处理验证不再产生资产噪音。",
+      archived: false,
+      tasks: [
+        { p:"P0", status:"done", title:"统一实体注册表，去掉运行时全场景扫描",
+          desc:"EnemyBullet.Live 注册表替代 PlayerHealth 热路径扫描；ReplayDirector 保留全量扫描（需含失活实体）。BatchVerify 全 PASS。" },
+        { p:"P0", status:"done", title:"BatchVerify 不再每次重写敌人类型标记",
+          desc:"根因：标记材质用 Object 引用比较，预制体往返后误判为不同。改为按资产路径判等。连续两次运行第二次 0 次重写。" },
+        { p:"P0", status:"done", title:"提交 4 个敌人预制体的收敛结果",
+          desc:"随提交 4e18716 入库（仅 6 行 m_Materials GUID 收敛）。提交前 BatchVerify：退出码 0、error CS 0、0 次重写、自检全 PASS。" },
+        { p:"P1", status:"done", title:"2B1 切片渲染下沉与视觉验证",
+          desc:"ShatterVisualFactory.AttachMeshVisual + SliceSpawner 经工厂创建，随 4e18716 提交。已在编辑器内确认切片效果。" },
+        { p:"P1", status:"done", title:"处理角色未提交改动（封存）",
+          desc:"Itsuki 材质、Char_RIN.asset、CharacterConfig.cs、CharacterVisualSpawner.cs 已封存到 git stash（wip-character-itsuki-rin）。" },
+        { p:"P2", status:"done", title:"核查 SliceSpawner.cs「乱码注释」（无需修复）",
+          desc:"全部 .cs 为合法 UTF-8；63 行中文注释解码正常。所谓乱码是终端按 GB2312 回退解码的显示错误。" },
+      ]
+    },
+    {
+      id: "S2",
+      name: "Sprint 2 · 结构整理",
+      goal: "降低大文件与职责耦合，为后续功能让路。全部为结构改动，不改玩法行为。",
+      archived: false,
+      tasks: [
+        { p:"P1", status:"done", title:"拆分 CampaignAssetGenerator 为三个 partial 文件",
+          desc:"f55f5c7：.cs（编排/常量/辅助）、.Assets.cs、.Scene.cs。45 成员与 38 常量逐一比对无差异；BatchVerify 0 error、自检全 PASS、0 次重写。" },
+        { p:"P2", status:"done", title:"回放导演拆分评估（ReplayDirector 429 行）",
+          desc:"docs/review/ReplayDirector-Split.zh-CN.md。结论：暂缓拆分（时序与共享游标耦合）。可先搬 SampleTrack、HideAll。" },
+      ]
+    },
+    {
+      id: "S3",
+      name: "Sprint 3 · 高风险下沉（暂缓）",
+      goal: "把 Core 中残留的渲染对象创建迁出。风险高，必须先锁住碰撞行为。",
+      archived: false,
+      tasks: [
+        { p:"P0", status:"todo", title:"前置：为子弹/碎块碰撞参数补测试基线",
+          desc:"记录 EnemyBullet、PlayerProjectile、DebrisSpawner 的 Collider 尺寸、localScale、命中结果，作为迁移前基线。" },
+        { p:"P1", status:"todo", title:"2B2 子弹/碎块 CreatePrimitive 外壳下沉",
+          desc:"CreatePrimitive 同时生成 Collider，拉长弹体依赖标准几何。须在基线测试通过后再做，并需编辑器内物理回归。" },
+      ]
+    }
+  ],
 
+  // Bug 区：status: open | fixing | fixed
+  bugs: [
+    {
+      p: "P2", status: "open", area: "文档",
+      title: "Sprint 看板 S2 标题在部分页面仍显示「暂缓项」",
+      desc: "本地已修正为「已完成」，若仍看到旧标题请强制刷新或确认拉取最新提交。"
+    }
+  ]
+};
+
+// ============================================================
+// 渲染
+// ============================================================
 const LABEL = { todo:"待办", doing:"进行中", done:"已完成" };
+const BUG_LABEL = { open:"待修", fixing:"修复中", fixed:"已修复" };
 const COLS = [["todo","待办"],["doing","进行中"],["done","已完成"]];
+const BUG_COLS = [["open","待修"],["fixing","修复中"],["fixed","已修复"]];
 
-function card(t) {
-  const cls = t.status === "done" ? "card done" : "card " + t.p.toLowerCase();
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function taskCard(t){
+  const cls = t.status === "done" ? "card done" : "card " + String(t.p).toLowerCase();
+  const tag = t.status === "done" ? '<span class="tag done">已完成</span>' : `<span class="tag ${String(t.p).toLowerCase()}">${esc(t.p)}</span>`;
+  return `<div class="${cls}"><div class="title">${tag}${esc(t.title)}</div><div class="desc">${esc(t.desc)}</div></div>`;
+}
+
+function bugCard(b){
+  const cls = "card " + String(b.p).toLowerCase();
   return `<div class="${cls}">
-    <div class="title"><span class="tag ${t.status==='done'?'done':t.p.toLowerCase()}">${t.status==='done'?'已完成':t.p}</span>${escape(t.title)}</div>
-    <div class="desc">${escape(t.desc)}</div>
+    <div class="title"><span class="tag ${String(b.p).toLowerCase()}">${esc(b.p)}</span>${esc(b.title)}</div>
+    <div class="desc">${esc(b.desc)}${b.area ? `　<span class="tag bug">${esc(b.area)}</span>` : ""}</div>
   </div>`;
 }
-function escape(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
-function render() {
-  const html = SPRINTS.map(s => {
-    const cols = COLS.map(([key,label]) => {
-      const items = s.tasks.filter(t => t.status === key)
-        .sort((a,b) => a.p.localeCompare(b.p));
-      const body = items.length ? items.map(card).join("") : `<div class="empty">无</div>`;
-      return `<div class="col"><h3>${label} · ${items.length}</h3>${body}</div>`;
-    }).join("");
-    const total = s.tasks.length, done = s.tasks.filter(t=>t.status==='done').length;
-    return `<section class="sprint">
-      <h2>${escape(s.name)} <span class="tag">${done}/${total} 完成</span></h2>
-      <div class="goal">目标：${escape(s.goal)}</div>
-      <div class="cols">${cols}</div>
-    </section>`;
+function columns(cols, items, render, emptyText){
+  return cols.map(([key,label]) => {
+    const list = items.filter(i => i.status === key);
+    const body = list.length ? list.map(render).join("") : `<div class="empty">${esc(emptyText)}</div>`;
+    return `<div class="col"><h3>${label} · ${list.length}</h3>${body}</div>`;
   }).join("");
-  document.getElementById("app").innerHTML = html +
-    `<div class="legend">优先级：P0 紧急（阻塞后续）· P1 重要 · P2 常规。修改任务请编辑页面底部的 SPRINTS 数组。</div>`;
 }
+
+function sprintView(s){
+  const total = s.tasks.length, done = s.tasks.filter(t => t.status === "done").length;
+  return `<section>
+    <div class="sprint-head">
+      <h2>${esc(s.name)} <span class="tag">${done}/${total} 完成</span></h2>
+      <div class="goal">目标：${esc(s.goal)}</div>
+    </div>
+    <div class="cols">${columns(COLS, s.tasks, taskCard, "无")}</div>
+  </section>`;
+}
+
+function bugView(){
+  const total = DATA.bugs.length;
+  const fixed = DATA.bugs.filter(b => b.status === "fixed").length;
+  return `<section>
+    <div class="sprint-head">
+      <h2>Bug 区 <span class="tag bug">${fixed}/${total} 已修复</span></h2>
+      <div class="goal">记录已发现的问题；修复后把 status 改为 fixed。</div>
+    </div>
+    <div class="cols">${columns(BUG_COLS, DATA.bugs, bugCard, "无")}</div>
+  </section>`;
+}
+
+function archiveView(){
+  const active = DATA.sprints.filter(s => !s.archived);
+  const archived = DATA.sprints.filter(s => s.archived);
+  const archivedTasks = [];
+  active.forEach(s => s.tasks.forEach(t => { if (t.archived) archivedTasks.push(Object.assign({ sprint: s.id }, t)); }));
+
+  const sprintRows = archived.length
+    ? archived.map(s => {
+        const total = s.tasks.length, done = s.tasks.filter(t => t.status === "done").length;
+        return `<div class="arch-row"><span class="name">${esc(s.name)}</span><span class="tag done">${done}/${total} 完成</span></div>`;
+      }).join("")
+    : `<div class="empty">还没有归档的 Sprint。</div>`;
+
+  const taskRows = archivedTasks.length
+    ? `<table><thead><tr><th>Sprint</th><th>优先级</th><th>状态</th><th>任务</th></tr></thead><tbody>
+        ${archivedTasks.map(t => `<tr><td>${esc(t.sprint)}</td><td>${esc(t.p)}</td><td>${esc(LABEL[t.status] || t.status)}</td><td>${esc(t.title)}</td></tr>`).join("")}
+      </tbody></table>`
+    : `<div class="empty">还没有归档的任务。</div>`;
+
+  return `<section>
+    <div class="sprint-head">
+      <h2>归档</h2>
+      <div class="goal">把 Sprint 或任务标记 <code>archived: true</code> 即会出现在这里，主标签页不再显示。</div>
+    </div>
+    <h3 style="font-size:13px;color:var(--mute);margin:16px 0 8px;">已归档 Sprint</h3>
+    ${sprintRows}
+    <h3 style="font-size:13px;color:var(--mute);margin:20px 0 8px;">已归档任务</h3>
+    ${taskRows}
+  </section>`;
+}
+
+const TABS = DATA.sprints.map(s => ({ key: s.id, label: s.name.split("·")[0].trim(), count: s.tasks.filter(t => t.status !== "done").length, render: () => sprintView(s) }))
+  .concat([
+    { key: "BUG", label: "Bug 区", count: DATA.bugs.filter(b => b.status !== "fixed").length, render: bugView, bug: true },
+    { key: "ARCHIVE", label: "归档", count: DATA.sprints.filter(s => s.archived).length, render: archiveView }
+  ]);
+
+function currentKey(){
+  const h = (location.hash || "").replace("#", "").toUpperCase();
+  return TABS.some(t => t.key === h) ? h : TABS[0].key;
+}
+
+function renderTabs(){
+  const cur = currentKey();
+  document.getElementById("tabs").innerHTML = TABS.map(t =>
+    `<button class="${t.key === cur ? "active" : ""}${t.bug ? " bugtab" : ""}" data-key="${t.key}">${esc(t.label)}${t.count ? `<span class="count">${t.count}</span>` : ""}</button>`
+  ).join("");
+  document.querySelectorAll("#tabs button").forEach(btn => {
+    btn.addEventListener("click", () => { location.hash = btn.dataset.key; });
+  });
+}
+
+function render(){
+  const cur = currentKey();
+  const tab = TABS.find(t => t.key === cur) || TABS[0];
+  renderTabs();
+  document.getElementById("app").innerHTML = tab.render() +
+    `<div class="legend">
+      优先级：P0 紧急（阻塞后续）· P1 重要 · P2 常规。<br>
+      编辑方式：修改本文件顶部的 <code>DATA</code> 对象（<code>sprints</code> / <code>bugs</code>），提交到 Git 后刷新页面生效。<br>
+      归档：给 Sprint 或任务加 <code>archived: true</code>。
+     </div>`;
+}
+
+window.addEventListener("hashchange", render);
 render();
 </script>
 </body>
