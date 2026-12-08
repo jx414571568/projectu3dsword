@@ -10,17 +10,26 @@
   * { box-sizing: border-box; }
   body { margin:0; font:14px/1.6 -apple-system,"Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); }
   header { padding:18px 28px 0; background:#fff; border-bottom:1px solid var(--line); }
+  header .row { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
   header h1 { margin:0 0 2px; font-size:20px; }
   header .meta { color:var(--mute); font-size:13px; margin-bottom:12px; }
+  button { font:inherit; cursor:pointer; }
+  .btn-edit { border:1px solid var(--line); background:#fff; padding:7px 14px; border-radius:6px; font-weight:600; }
+  .btn-edit.on { background:var(--p2); color:#fff; border-color:var(--p2); }
   nav { display:flex; gap:4px; flex-wrap:wrap; }
   nav button { appearance:none; border:1px solid var(--line); border-bottom:none; background:#eef0f4;
-               color:var(--mute); font:inherit; font-weight:600; padding:8px 16px; border-radius:6px 6px 0 0;
-               cursor:pointer; }
+               color:var(--mute); font-weight:600; padding:8px 16px; border-radius:6px 6px 0 0; }
   nav button:hover { background:#e6e9ef; }
   nav button.active { background:#fff; color:var(--ink); box-shadow:inset 0 3px 0 var(--p2); }
   nav button.bugtab.active { box-shadow:inset 0 3px 0 var(--bug); }
   nav button .count { font-weight:400; color:var(--mute); margin-left:6px; font-size:12px; }
-  main { padding:20px 28px 40px; }
+  .toolbar { margin-top:10px; padding:10px 12px; background:#fff8e6; border:1px solid #f0d9a8; border-radius:6px; font-size:13px; }
+  .toolbar .line { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:4px 0; }
+  .toolbar input[type=password] { flex:1; min-width:220px; padding:6px 8px; border:1px solid var(--line); border-radius:4px; font:inherit; }
+  .toolbar .hint { color:var(--mute); font-size:12px; }
+  .dirtybar { position:sticky; top:0; z-index:20; background:#fff3cd; border-bottom:1px solid #f0d9a8;
+              padding:8px 28px; font-size:13px; display:flex; gap:10px; align-items:center; }
+  main { padding:20px 28px 60px; }
   .sprint-head h2 { font-size:16px; margin:0 0 4px; }
   .sprint-head .goal { color:var(--mute); margin-bottom:12px; }
   .cols { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
@@ -31,10 +40,13 @@
   .card.p0 { border-left-color:var(--p0); }
   .card.p1 { border-left-color:var(--p1); }
   .card.p2 { border-left-color:var(--p2); }
-  .card.done { border-left-color:var(--done); opacity:.75; }
+  .card.done { border-left-color:var(--done); opacity:.78; }
   .card .title { font-weight:600; margin-bottom:4px; }
   .card .desc { color:var(--mute); font-size:13px; }
   .card .id { font-family:ui-monospace,Consolas,monospace; font-size:12px; color:var(--mute); margin-right:6px; }
+  .card .acts { margin-top:8px; display:flex; gap:6px; flex-wrap:wrap; }
+  .card .acts button { font-size:12px; padding:3px 8px; border:1px solid var(--line); background:#f8f9fb; border-radius:4px; }
+  .card .acts button:hover { background:#eef1f6; }
   .tag { display:inline-block; font-size:11px; padding:1px 6px; border-radius:4px; margin-right:6px;
          background:#e5e7eb; color:#374151; font-weight:600; }
   .tag.p0 { background:#fee2e2; color:var(--p0); }
@@ -46,159 +58,294 @@
   .legend { color:var(--mute); font-size:12px; margin-top:14px; line-height:1.8; }
   .arch-row { background:#fff; border:1px solid var(--line); border-radius:6px; padding:10px 12px;
               margin-bottom:8px; display:flex; justify-content:space-between; gap:12px; align-items:baseline; }
-  .arch-row .name { font-weight:600; }
   table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
   th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); font-size:13px; }
   th { background:#f1f3f6; color:var(--mute); font-weight:600; }
-  tr:last-child td { border-bottom:none; }
+  .addbar { margin:10px 0 0; }
+  .addbar button { border:1px dashed #b9c0cc; background:#fff; padding:6px 12px; border-radius:6px; color:var(--mute); font-size:13px; }
+  .msg { font-size:13px; padding:8px 0; }
+  .msg.err { color:var(--p0); }
+  .msg.ok { color:var(--done); }
 </style>
 </head>
 <body>
+<div id="dirtybar"></div>
 <header>
-  <h1>SWORD · Sprint 看板</h1>
-  <div class="meta">数据源：本文件内的 <code>DATA</code> 对象 · 修改后提交到 Git 即可发布</div>
+  <div class="row">
+    <div>
+      <h1>SWORD · Sprint 看板</h1>
+      <div class="meta" id="meta">正在加载数据…</div>
+    </div>
+    <button class="btn-edit" id="btnEdit">编辑模式</button>
+  </div>
+  <div id="toolbar"></div>
   <nav id="tabs"></nav>
 </header>
 <main id="app"></main>
 
 <script>
-// ============================================================
-// 唯一数据源：改这里即可。status: todo | doing | done
-// archived: true 的 sprint / 任务会移到「归档」标签页
-// ============================================================
-const DATA = {
-  sprints: [
-    {
-      id: "S1",
-      name: "Sprint 1 · 收尾重构与工具链稳定",
-      goal: "把本轮已动手的重构收口，并让批处理验证不再产生资产噪音。",
-      archived: false,
-      tasks: [
-        { p:"P0", status:"done", title:"统一实体注册表，去掉运行时全场景扫描",
-          desc:"EnemyBullet.Live 注册表替代 PlayerHealth 热路径扫描；ReplayDirector 保留全量扫描（需含失活实体）。BatchVerify 全 PASS。" },
-        { p:"P0", status:"done", title:"BatchVerify 不再每次重写敌人类型标记",
-          desc:"根因：标记材质用 Object 引用比较，预制体往返后误判为不同。改为按资产路径判等。连续两次运行第二次 0 次重写。" },
-        { p:"P0", status:"done", title:"提交 4 个敌人预制体的收敛结果",
-          desc:"随提交 4e18716 入库（仅 6 行 m_Materials GUID 收敛）。提交前 BatchVerify：退出码 0、error CS 0、0 次重写、自检全 PASS。" },
-        { p:"P1", status:"done", title:"2B1 切片渲染下沉与视觉验证",
-          desc:"ShatterVisualFactory.AttachMeshVisual + SliceSpawner 经工厂创建，随 4e18716 提交。已在编辑器内确认切片效果。" },
-        { p:"P1", status:"done", title:"处理角色未提交改动（封存）",
-          desc:"Itsuki 材质、Char_RIN.asset、CharacterConfig.cs、CharacterVisualSpawner.cs 已封存到 git stash（wip-character-itsuki-rin）。" },
-        { p:"P2", status:"done", title:"核查 SliceSpawner.cs「乱码注释」（无需修复）",
-          desc:"全部 .cs 为合法 UTF-8；63 行中文注释解码正常。所谓乱码是终端按 GB2312 回退解码的显示错误。" },
-      ]
-    },
-    {
-      id: "S2",
-      name: "Sprint 2 · 结构整理",
-      goal: "降低大文件与职责耦合，为后续功能让路。全部为结构改动，不改玩法行为。",
-      archived: false,
-      tasks: [
-        { p:"P1", status:"done", title:"拆分 CampaignAssetGenerator 为三个 partial 文件",
-          desc:"f55f5c7：.cs（编排/常量/辅助）、.Assets.cs、.Scene.cs。45 成员与 38 常量逐一比对无差异；BatchVerify 0 error、自检全 PASS、0 次重写。" },
-        { p:"P2", status:"done", title:"回放导演拆分评估（ReplayDirector 429 行）",
-          desc:"docs/review/ReplayDirector-Split.zh-CN.md。结论：暂缓拆分（时序与共享游标耦合）。可先搬 SampleTrack、HideAll。" },
-      ]
-    },
-    {
-      id: "S3",
-      name: "Sprint 3 · 高风险下沉（暂缓）",
-      goal: "把 Core 中残留的渲染对象创建迁出。风险高，必须先锁住碰撞行为。",
-      archived: false,
-      tasks: [
-        { p:"P0", status:"done", title:"前置：为子弹/碎块碰撞参数补测试基线",
-          desc:"docs/review/S3-CollisionBaseline.zh-CN.md。实测关键：SphereCollider 非均匀缩放按最大轴取半径——敌弹视觉 0.18 但碰撞球 0.5，投射物视觉 0.16 但碰撞球 0.45；碎块 BoxCollider 随轴向缩放。" },
-        { p:"P1", status:"done", title:"2B2 子弹/碎块 CreatePrimitive 外壳下沉",
-          desc:"新增 Core/PrimitiveBody（只决定碰撞体）+ ShatterVisualServices.CreateBody/AssignBodyMaterial 契约 + ShatterVisualFactory 实现（MeshFilter/MeshRenderer 由表现层创建）。实测新旧路径碰撞体完全一致：敌弹 0.5、投射物 0.45、碎块随缩放；材质与刚体冒烟通过；六套自检全 PASS。" },
-      ]
-    }
-  ],
-
-  // Bug 区：status: open | fixing | fixed
-  bugs: [
-    {
-      p: "P2", status: "fixed", area: "文档",
-      title: "Sprint 看板 S2 标题显示「暂缓项」",
-      desc: "已修正为当前状态。若仍看到旧标题请强制刷新（Ctrl+F5）或确认已拉取最新提交。"
-    }
-  ],
-
-  // Will Do（待决策）：依赖用户拍板才能推进的事项。决策后移入对应 Sprint。
-  willdo: [
-    {
-      id: "W1",
-      title: "角色 / Itsuki 皮肤方案",
-      desc: "Itsuki 低模（4.5 万面）材质已备，骨架缩放与出刀姿态未定；Yuka（1590 tris）已接入待机动画。两者取舍与最终外观方案需要你拍板。代码改动已封存在本地 git stash（wip-character-itsuki-rin），恢复用 git stash apply。",
-      needs: "确定采用哪个角色资产与缩放/骨架处理方案"
-    }
-  ]
+// ================== 仓库配置 ==================
+const REPO = {
+  owner: "jx414571568",
+  repo: "projectu3dsword",
+  branch: "main",
+  path: "docs/sprint/data.json"
 };
+const TOKEN_KEY = "sword_board_gh_token";
 
-// ============================================================
-// 渲染
-// ============================================================
+// ================== 状态 ==================
+let DATA = { sprints: [], bugs: [], willdo: [] };
+let editMode = false;
+let dirty = false;
+let statusMsg = "";
+
 const LABEL = { todo:"待办", doing:"进行中", done:"已完成" };
 const BUG_LABEL = { open:"待修", fixing:"修复中", fixed:"已修复" };
 const COLS = [["todo","待办"],["doing","进行中"],["done","已完成"]];
 const BUG_COLS = [["open","待修"],["fixing","修复中"],["fixed","已修复"]];
 
-function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function token(){ return localStorage.getItem(TOKEN_KEY) || ""; }
 
-function taskCard(t){
-  const cls = t.status === "done" ? "card done" : "card " + String(t.p).toLowerCase();
-  const tag = t.status === "done" ? '<span class="tag done">已完成</span>' : `<span class="tag ${String(t.p).toLowerCase()}">${esc(t.p)}</span>`;
-  return `<div class="${cls}"><div class="title">${tag}${esc(t.title)}</div><div class="desc">${esc(t.desc)}</div></div>`;
+// ================== 加载 ==================
+async function load(){
+  try {
+    const r = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    DATA = await r.json();
+    DATA.sprints = DATA.sprints || [];
+    DATA.bugs = DATA.bugs || [];
+    DATA.willdo = DATA.willdo || [];
+    document.getElementById("meta").textContent =
+      "数据源：" + REPO.path + " · 分支 " + REPO.branch + " · 加载于 " + new Date().toLocaleTimeString();
+    dirty = false;
+    render();
+  } catch (e) {
+    document.getElementById("app").innerHTML =
+      '<div class="msg err">读取 data.json 失败：' + esc(e.message) +
+      "<br>如果你是直接双击打开文件（file://），浏览器会拦截本地读取。请通过 https 地址访问。</div>";
+    document.getElementById("meta").textContent = "加载失败";
+  }
 }
 
-function bugCard(b){
+// ================== 保存到 GitHub ==================
+function b64(str){
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+
+async function saveToGitHub(){
+  const t = token();
+  if (!t) { statusMsg = "err:请先在编辑模式里填写 GitHub 令牌"; render(); return; }
+  const api = "https://api.github.com/repos/" + REPO.owner + "/" + REPO.repo + "/contents/" + REPO.path;
+  const headers = { "Authorization": "Bearer " + t, "Accept": "application/vnd.github+json" };
+  statusMsg = "正在提交…"; render();
+  try {
+    const res = await fetch(api + "?ref=" + encodeURIComponent(REPO.branch), { headers });
+    if (!res.ok) throw new Error("读取文件失败 HTTP " + res.status + (res.status === 401 ? "（令牌无效）" : ""));
+    const meta = await res.json();
+
+    const body = JSON.stringify({ message: "看板：网页编辑更新", content: b64(JSON.stringify(DATA, null, 2) + "\n"), sha: meta.sha, branch: REPO.branch });
+    const put = await fetch(api, { method: "PUT", headers: Object.assign({ "Content-Type": "application/json" }, headers), body });
+    if (!put.ok) {
+      const text = await put.text();
+      throw new Error("提交失败 HTTP " + put.status + " " + text.slice(0, 160));
+    }
+    dirty = false;
+    statusMsg = "ok:已提交到仓库。GitHub Pages 通常 1 分钟左右生效。";
+  } catch (e) {
+    statusMsg = "err:" + e.message;
+  }
+  render();
+}
+
+function markDirty(){ dirty = true; statusMsg = ""; render(); }
+
+// ================== 编辑操作 ==================
+function nextStatus(s){ return s === "todo" ? "doing" : s === "doing" ? "done" : "todo"; }
+function nextBugStatus(s){ return s === "open" ? "fixing" : s === "fixing" ? "fixed" : "open"; }
+
+function findTask(ref){
+  const s = DATA.sprints.find(x => x.id === ref.sprint);
+  return s ? s.tasks[ref.index] : null;
+}
+
+function onAction(act, ref){
+  const task = ref.index != null ? findTask(ref) : null;
+  if (act === "task-status" && task){ task.status = nextStatus(task.status); markDirty(); return; }
+  if (act === "task-archive" && task){ task.archived = !task.archived; markDirty(); return; }
+  if (act === "task-edit" && task){
+    const title = prompt("任务标题", task.title); if (title === null) return;
+    const desc = prompt("任务描述", task.desc); if (desc === null) return;
+    task.title = title.trim() || task.title; task.desc = desc; markDirty(); return;
+  }
+  if (act === "task-delete" && task){
+    if (!confirm("删除任务：" + task.title + "？")) return;
+    const s = DATA.sprints.find(x => x.id === ref.sprint);
+    s.tasks.splice(ref.index, 1); markDirty(); return;
+  }
+  if (act === "task-add"){
+    const s = DATA.sprints.find(x => x.id === ref.sprint); if (!s) return;
+    const title = prompt("新任务标题"); if (!title) return;
+    const desc = prompt("描述（可留空）") || "";
+    const p = (prompt("优先级 P0/P1/P2", "P1") || "P1").toUpperCase();
+    s.tasks.push({ p: ["P0","P1","P2"].includes(p) ? p : "P1", status: "todo", title: title.trim(), desc });
+    markDirty(); return;
+  }
+  if (act === "sprint-archive"){
+    const s = DATA.sprints.find(x => x.id === ref.sprint); if (!s) return;
+    s.archived = !s.archived; markDirty(); return;
+  }
+
+  const bug = ref.index != null ? DATA.bugs[ref.index] : null;
+  if (act === "bug-status" && bug){ bug.status = nextBugStatus(bug.status); markDirty(); return; }
+  if (act === "bug-edit" && bug){
+    const title = prompt("Bug 标题", bug.title); if (title === null) return;
+    const desc = prompt("Bug 描述", bug.desc); if (desc === null) return;
+    bug.title = title.trim() || bug.title; bug.desc = desc; markDirty(); return;
+  }
+  if (act === "bug-delete" && bug){
+    if (!confirm("删除 Bug：" + bug.title + "？")) return;
+    DATA.bugs.splice(ref.index, 1); markDirty(); return;
+  }
+  if (act === "bug-add"){
+    const title = prompt("Bug 标题"); if (!title) return;
+    const desc = prompt("现象 / 复现（可留空）") || "";
+    const p = (prompt("优先级 P0/P1/P2", "P1") || "P1").toUpperCase();
+    const area = prompt("模块（可留空，如 战斗/关卡/UI）") || "";
+    DATA.bugs.push({ p: ["P0","P1","P2"].includes(p) ? p : "P1", status: "open", area, title: title.trim(), desc });
+    markDirty(); return;
+  }
+
+  const w = ref.index != null ? DATA.willdo[ref.index] : null;
+  if (act === "willdo-edit" && w){
+    const title = prompt("事项标题", w.title); if (title === null) return;
+    const needs = prompt("需要你决定什么", w.needs); if (needs === null) return;
+    const desc = prompt("背景说明", w.desc); if (desc === null) return;
+    w.title = title.trim() || w.title; w.needs = needs; w.desc = desc; markDirty(); return;
+  }
+  if (act === "willdo-delete" && w){
+    if (!confirm("删除事项：" + w.title + "？")) return;
+    DATA.willdo.splice(ref.index, 1); markDirty(); return;
+  }
+  if (act === "willdo-add"){
+    const title = prompt("事项标题"); if (!title) return;
+    const needs = prompt("需要你决定什么") || "";
+    const desc = prompt("背景说明（可留空）") || "";
+    DATA.willdo.push({ id: "W" + (DATA.willdo.length + 1), title: title.trim(), needs, desc });
+    markDirty(); return;
+  }
+}
+
+// ================== 渲染 ==================
+function acts(kind, ref, extra){
+  if (!editMode) return "";
+  const btns = [];
+  if (kind === "task") btns.push(`<button data-act="task-status" data-ref='${JSON.stringify(ref)}'>切换状态</button>`);
+  btns.push(`<button data-act="${kind}-edit" data-ref='${JSON.stringify(ref)}'>编辑</button>`);
+  btns.push(`<button data-act="${kind}-delete" data-ref='${JSON.stringify(ref)}'>删除</button>`);
+  if (extra) btns.push(extra);
+  return `<div class="acts">${btns.join("")}</div>`;
+}
+
+function taskCard(t, sprintId, index){
+  const cls = t.status === "done" ? "card done" : "card " + String(t.p).toLowerCase();
+  const tag = t.status === "done" ? '<span class="tag done">已完成</span>' : `<span class="tag ${String(t.p).toLowerCase()}">${esc(t.p)}</span>`;
+  const ref = { sprint: sprintId, index };
+  const arch = editMode ? `<button data-act="task-archive" data-ref='${JSON.stringify(ref)}'>${t.archived ? "取消归档" : "归档"}</button>` : "";
+  return `<div class="${cls}"><div class="title">${tag}${esc(t.title)}</div><div class="desc">${esc(t.desc)}</div>${acts("task", ref, arch)}</div>`;
+}
+
+function bugCard(b, index){
   const cls = "card " + String(b.p).toLowerCase();
+  const ref = { index };
   return `<div class="${cls}">
     <div class="title"><span class="tag ${String(b.p).toLowerCase()}">${esc(b.p)}</span>${esc(b.title)}</div>
     <div class="desc">${esc(b.desc)}${b.area ? `　<span class="tag bug">${esc(b.area)}</span>` : ""}</div>
+    ${acts("bug", ref)}
   </div>`;
 }
 
 function columns(cols, items, render, emptyText){
   return cols.map(([key,label]) => {
     const list = items.filter(i => i.status === key);
-    const body = list.length ? list.map(render).join("") : `<div class="empty">${esc(emptyText)}</div>`;
+    const body = list.length
+      ? list.map(i => render(i, items.indexOf(i))).join("")
+      : `<div class="empty">${esc(emptyText)}</div>`;
     return `<div class="col"><h3>${label} · ${list.length}</h3>${body}</div>`;
   }).join("");
 }
 
 function sprintView(s){
-  const total = s.tasks.length, done = s.tasks.filter(t => t.status === "done").length;
+  const visible = s.tasks.map((t, i) => ({ t, i })).filter(x => !x.t.archived);
+  const total = visible.length, done = visible.filter(x => x.t.status === "done").length;
+  const addBtn = editMode ? `<div class="addbar"><button data-act="task-add" data-ref='{"sprint":"${s.id}"}'>＋ 在 ${esc(s.id)} 添加任务</button></div>` : "";
   return `<section>
     <div class="sprint-head">
       <h2>${esc(s.name)} <span class="tag">${done}/${total} 完成</span></h2>
       <div class="goal">目标：${esc(s.goal)}</div>
     </div>
-    <div class="cols">${columns(COLS, s.tasks, taskCard, "无")}</div>
+    <div class="cols">${COLUMNS_SPRINT(visible, s.id)}</div>
+    ${addBtn}
   </section>`;
 }
 
+function COLUMNS_SPRINT(entries, sprintId){
+  return COLS.map(([key,label]) => {
+    const list = entries.filter(x => x.t.status === key);
+    const body = list.length
+      ? list.map(x => taskCard(x.t, sprintId, x.i)).join("")
+      : `<div class="empty">无</div>`;
+    return `<div class="col"><h3>${label} · ${list.length}</h3>${body}</div>`;
+  }).join("");
+}
+
 function bugView(){
-  const total = DATA.bugs.length;
-  const fixed = DATA.bugs.filter(b => b.status === "fixed").length;
+  const total = DATA.bugs.length, fixed = DATA.bugs.filter(b => b.status === "fixed").length;
+  const addBtn = editMode ? `<div class="addbar"><button data-act="bug-add" data-ref='{}'>＋ 登记 Bug</button></div>` : "";
   return `<section>
     <div class="sprint-head">
       <h2>Bug 区 <span class="tag bug">${fixed}/${total} 已修复</span></h2>
-      <div class="goal">记录已发现的问题；修复后把 status 改为 fixed。</div>
+      <div class="goal">记录已发现的问题；修复后把状态改为已修复。</div>
     </div>
     <div class="cols">${columns(BUG_COLS, DATA.bugs, bugCard, "无")}</div>
+    ${addBtn}
+  </section>`;
+}
+
+function willDoView(){
+  const items = DATA.willdo;
+  const addBtn = editMode ? `<div class="addbar"><button data-act="willdo-add" data-ref='{}'>＋ 添加待决策事项</button></div>` : "";
+  const body = items.length
+    ? items.map((w, i) => `<div class="card p1">
+        <div class="title"><span class="tag p1">待决策</span><span class="id">${esc(w.id)}</span>${esc(w.title)}</div>
+        <div class="desc">${esc(w.desc)}<br><strong>需要你决定：</strong>${esc(w.needs)}</div>
+        ${acts("willdo", { index: i })}
+      </div>`).join("")
+    : `<div class="empty">没有待决策事项。</div>`;
+  return `<section>
+    <div class="sprint-head">
+      <h2>Will Do · 待决策 <span class="tag p1">${items.length}</span></h2>
+      <div class="goal">依赖你拍板才能推进的事项。决策后移入对应 Sprint，并从这里移除。</div>
+    </div>
+    <div class="cols" style="grid-template-columns:1fr;">${body}</div>
+    ${addBtn}
   </section>`;
 }
 
 function archiveView(){
-  const active = DATA.sprints.filter(s => !s.archived);
-  const archived = DATA.sprints.filter(s => s.archived);
+  const archivedSprints = DATA.sprints.filter(s => s.archived);
   const archivedTasks = [];
-  active.forEach(s => s.tasks.forEach(t => { if (t.archived) archivedTasks.push(Object.assign({ sprint: s.id }, t)); }));
+  DATA.sprints.forEach(s => s.tasks.forEach(t => { if (t.archived) archivedTasks.push(Object.assign({ sprint: s.id }, t)); }));
 
-  const sprintRows = archived.length
-    ? archived.map(s => {
+  const sprintRows = archivedSprints.length
+    ? archivedSprints.map(s => {
         const total = s.tasks.length, done = s.tasks.filter(t => t.status === "done").length;
-        return `<div class="arch-row"><span class="name">${esc(s.name)}</span><span class="tag done">${done}/${total} 完成</span></div>`;
+        return `<div class="arch-row"><span class="name">${esc(s.name)}</span>
+          <span><span class="tag done">${done}/${total} 完成</span>
+          ${editMode ? `<button data-act="sprint-archive" data-ref='{"sprint":"${s.id}"}'>恢复</button>` : ""}</span></div>`;
       }).join("")
     : `<div class="empty">还没有归档的 Sprint。</div>`;
 
@@ -209,10 +356,8 @@ function archiveView(){
     : `<div class="empty">还没有归档的任务。</div>`;
 
   return `<section>
-    <div class="sprint-head">
-      <h2>归档</h2>
-      <div class="goal">把 Sprint 或任务标记 <code>archived: true</code> 即会出现在这里，主标签页不再显示。</div>
-    </div>
+    <div class="sprint-head"><h2>归档</h2>
+      <div class="goal">Sprint 或任务标记归档后会出现在这里。</div></div>
     <h3 style="font-size:13px;color:var(--mute);margin:16px 0 8px;">已归档 Sprint</h3>
     ${sprintRows}
     <h3 style="font-size:13px;color:var(--mute);margin:20px 0 8px;">已归档任务</h3>
@@ -220,59 +365,102 @@ function archiveView(){
   </section>`;
 }
 
-function willDoView(){
-  const items = DATA.willdo || [];
-  const body = items.length
-    ? items.map(w => `<div class="card p1">
-        <div class="title"><span class="tag p1">待决策</span><span class="id">${esc(w.id)}</span>${esc(w.title)}</div>
-        <div class="desc">${esc(w.desc)}<br><strong>需要你决定：</strong>${esc(w.needs)}</div>
-      </div>`).join("")
-    : `<div class="empty">没有待决策事项。</div>`;
-  return `<section>
-    <div class="sprint-head">
-      <h2>Will Do · 待决策 <span class="tag p1">${items.length}</span></h2>
-      <div class="goal">依赖你拍板才能推进的事项。决策后移入对应 Sprint，并从这里移除。</div>
-    </div>
-    <div class="cols" style="grid-template-columns:1fr;">${body}</div>
-  </section>`;
-}
-
-const TABS = DATA.sprints.map(s => ({ key: s.id, label: s.name.split("·")[0].trim(), count: s.tasks.filter(t => t.status !== "done").length, render: () => sprintView(s) }))
-  .concat([
+const TABS = () => DATA.sprints.map(s => ({
+    key: s.id,
+    label: s.name.split("·")[0].trim(),
+    count: s.tasks.filter(t => t.status !== "done" && !t.archived).length,
+    render: () => sprintView(s)
+  })).concat([
     { key: "BUG", label: "Bug 区", count: DATA.bugs.filter(b => b.status !== "fixed").length, render: bugView, bug: true },
-    { key: "WILLDO", label: "Will Do · 待决策", count: (DATA.willdo || []).length, render: willDoView },
+    { key: "WILLDO", label: "Will Do · 待决策", count: DATA.willdo.length, render: willDoView },
     { key: "ARCHIVE", label: "归档", count: DATA.sprints.filter(s => s.archived).length, render: archiveView }
   ]);
 
 function currentKey(){
+  const tabs = TABS();
   const h = (location.hash || "").replace("#", "").toUpperCase();
-  return TABS.some(t => t.key === h) ? h : TABS[0].key;
+  return tabs.some(t => t.key === h) ? h : (tabs[0] ? tabs[0].key : "BUG");
 }
 
 function renderTabs(){
-  const cur = currentKey();
-  document.getElementById("tabs").innerHTML = TABS.map(t =>
+  const tabs = TABS(), cur = currentKey();
+  document.getElementById("tabs").innerHTML = tabs.map(t =>
     `<button class="${t.key === cur ? "active" : ""}${t.bug ? " bugtab" : ""}" data-key="${t.key}">${esc(t.label)}${t.count ? `<span class="count">${t.count}</span>` : ""}</button>`
   ).join("");
-  document.querySelectorAll("#tabs button").forEach(btn => {
-    btn.addEventListener("click", () => { location.hash = btn.dataset.key; });
+  document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => { location.hash = b.dataset.key; }));
+}
+
+function renderToolbar(){
+  const el = document.getElementById("toolbar");
+  if (!editMode) { el.innerHTML = ""; return; }
+  const saved = token() ? "已保存令牌（" + token().slice(0, 4) + "…）" : "尚未填写令牌";
+  el.innerHTML = `<div class="toolbar">
+    <div class="line"><strong>编辑模式</strong><span class="hint">改动先存在本地，点“保存到云端”才会提交到仓库。</span></div>
+    <div class="line">
+      <input type="password" id="tok" placeholder="GitHub 令牌（fine-grained，仅本仓库 Contents: Read and write）">
+      <button id="saveTok">保存令牌</button>
+      <button id="clearTok">清除令牌</button>
+      <span class="hint">${esc(saved)}</span>
+    </div>
+    <div class="line hint">令牌只存在当前浏览器 localStorage，不会发送给除 api.github.com 之外的任何地方。</div>
+  </div>`;
+  document.getElementById("saveTok").addEventListener("click", () => {
+    const v = document.getElementById("tok").value.trim();
+    if (!v) { alert("请先粘贴令牌"); return; }
+    localStorage.setItem(TOKEN_KEY, v);
+    document.getElementById("tok").value = "";
+    renderToolbar();
+  });
+  document.getElementById("clearTok").addEventListener("click", () => {
+    localStorage.removeItem(TOKEN_KEY); renderToolbar();
   });
 }
 
-function render(){
-  const cur = currentKey();
-  const tab = TABS.find(t => t.key === cur) || TABS[0];
-  renderTabs();
-  document.getElementById("app").innerHTML = tab.render() +
-    `<div class="legend">
-      优先级：P0 紧急（阻塞后续）· P1 重要 · P2 常规。<br>
-      编辑方式：修改本文件顶部的 <code>DATA</code> 对象（<code>sprints</code> / <code>bugs</code>），提交到 Git 后刷新页面生效。<br>
-      归档：给 Sprint 或任务加 <code>archived: true</code>。
-     </div>`;
+function renderDirty(){
+  const el = document.getElementById("dirtybar");
+  if (!dirty) { el.innerHTML = ""; return; }
+  el.innerHTML = `<div class="dirtybar">
+    <strong>有未保存的修改</strong>
+    <button id="doSave">保存到云端</button>
+    <button id="doReload">放弃并重新加载</button>
+    ${statusMsg ? esc(statusMsg) : ""}
+  </div>`;
+  document.getElementById("doSave").addEventListener("click", saveToGitHub);
+  document.getElementById("doReload").addEventListener("click", () => { if (confirm("放弃本地修改？")) load(); });
 }
 
+function render(){
+  renderDirty();
+  renderToolbar();
+  renderTabs();
+  const tabs = TABS();
+  const tab = tabs.find(t => t.key === currentKey()) || tabs[0];
+  document.getElementById("app").innerHTML = (tab ? tab.render() : "") +
+    (statusMsg ? `<div class="msg ${statusMsg.startsWith("err") ? "err" : "ok"}">${esc(statusMsg.replace(/^(ok|err):/, ""))}</div>` : "") +
+    `<div class="legend">
+      优先级：P0 紧急（阻塞后续）· P1 重要 · P2 常规。<br>
+      ${editMode ? "编辑模式：卡片下方按钮可改状态 / 编辑 / 删除 / 归档；各页底部可添加。" : "点右上角“编辑模式”可在线添加与修改。"}<br>
+      数据保存在 <code>${esc(REPO.path)}</code>，提交后 GitHub Pages 约 1 分钟生效。
+     </div>`;
+
+  document.querySelectorAll("[data-act]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      let ref = {};
+      try { ref = JSON.parse(btn.dataset.ref || "{}"); } catch (e) { ref = {}; }
+      onAction(btn.dataset.act, ref);
+    });
+  });
+}
+
+document.getElementById("btnEdit").addEventListener("click", () => {
+  editMode = !editMode;
+  document.getElementById("btnEdit").classList.toggle("on", editMode);
+  document.getElementById("btnEdit").textContent = editMode ? "退出编辑" : "编辑模式";
+  render();
+});
 window.addEventListener("hashchange", render);
-render();
+
+load();
 </script>
 </body>
 </html>

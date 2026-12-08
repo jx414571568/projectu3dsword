@@ -1,0 +1,49 @@
+{
+  "sprints": [
+    {
+      "id": "S1",
+      "name": "Sprint 1 · 收尾重构与工具链稳定",
+      "goal": "把本轮已动手的重构收口，并让批处理验证不再产生资产噪音。",
+      "archived": false,
+      "tasks": [
+        { "p": "P0", "status": "done", "title": "统一实体注册表，去掉运行时全场景扫描", "desc": "EnemyBullet.Live 注册表替代 PlayerHealth 热路径扫描；ReplayDirector 保留全量扫描（需含失活实体）。BatchVerify 全 PASS。" },
+        { "p": "P0", "status": "done", "title": "BatchVerify 不再每次重写敌人类型标记", "desc": "根因：标记材质用 Object 引用比较，预制体往返后误判为不同。改为按资产路径判等。连续两次运行第二次 0 次重写。" },
+        { "p": "P0", "status": "done", "title": "提交 4 个敌人预制体的收敛结果", "desc": "随提交 4e18716 入库（仅 6 行 m_Materials GUID 收敛）。" },
+        { "p": "P1", "status": "done", "title": "2B1 切片渲染下沉与视觉验证", "desc": "ShatterVisualFactory.AttachMeshVisual + SliceSpawner 经工厂创建。已在编辑器内确认切片效果。" },
+        { "p": "P1", "status": "done", "title": "处理角色未提交改动（封存）", "desc": "Itsuki 材质、Char_RIN.asset、CharacterConfig.cs、CharacterVisualSpawner.cs 已封存到本地 git stash。" },
+        { "p": "P2", "status": "done", "title": "核查 SliceSpawner.cs「乱码注释」（无需修复）", "desc": "全部 .cs 为合法 UTF-8；所谓乱码是终端按 GB2312 回退解码的显示错误。" }
+      ]
+    },
+    {
+      "id": "S2",
+      "name": "Sprint 2 · 结构整理",
+      "goal": "降低大文件与职责耦合，为后续功能让路。全部为结构改动，不改玩法行为。",
+      "archived": false,
+      "tasks": [
+        { "p": "P1", "status": "done", "title": "拆分 CampaignAssetGenerator 为三个 partial 文件", "desc": "f55f5c7：.cs（编排/常量/辅助）、.Assets.cs、.Scene.cs。45 成员与 38 常量逐一比对无差异。" },
+        { "p": "P2", "status": "done", "title": "回放导演拆分评估（ReplayDirector 429 行）", "desc": "docs/review/ReplayDirector-Split.zh-CN.md。结论：暂缓拆分（时序与共享游标耦合）。可先搬 SampleTrack、HideAll。" }
+      ]
+    },
+    {
+      "id": "S3",
+      "name": "Sprint 3 · 高风险下沉",
+      "goal": "把 Core 中残留的渲染对象创建迁出。风险高，必须先锁住碰撞行为。",
+      "archived": false,
+      "tasks": [
+        { "p": "P0", "status": "done", "title": "前置：为子弹/碎块碰撞参数补测试基线", "desc": "docs/review/S3-CollisionBaseline.zh-CN.md。实测：SphereCollider 非均匀缩放按最大轴取半径——敌弹视觉 0.18 但碰撞球 0.5。" },
+        { "p": "P1", "status": "done", "title": "2B2 子弹/碎块 CreatePrimitive 外壳下沉", "desc": "新增 Core/PrimitiveBody（只决定碰撞体）+ ShatterVisualServices.CreateBody/AssignBodyMaterial 契约。新旧路径碰撞体一致：0.5 / 0.45 / 随缩放。六套自检全 PASS。" }
+      ]
+    }
+  ],
+  "bugs": [
+    { "p": "P2", "status": "fixed", "area": "文档", "title": "Sprint 看板 S2 标题显示「暂缓项」", "desc": "已修正为当前状态。若仍看到旧标题请强制刷新。" }
+  ],
+  "willdo": [
+    {
+      "id": "W1",
+      "title": "角色 / Itsuki 皮肤方案",
+      "desc": "Itsuki 低模（4.5 万面）材质已备，骨架缩放与出刀姿态未定；Yuka（1590 tris）已接入待机动画。代码改动已封存在本地 git stash（wip-character-itsuki-rin）。",
+      "needs": "确定采用哪个角色资产与缩放/骨架处理方案"
+    }
+  ]
+}
