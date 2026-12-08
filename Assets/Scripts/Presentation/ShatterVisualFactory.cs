@@ -19,6 +19,49 @@ namespace Sword.Presentation
             ShatterVisualServices.UnlitMaterial = CreateUnlitMaterial;
             ShatterVisualServices.CutFaceMaterial = CreateCutFaceMaterial;
             ShatterVisualServices.AttachMeshVisual = AttachMeshVisual;
+            ShatterVisualServices.CreateBody = CreateBody;
+            ShatterVisualServices.AssignBodyMaterial = AssignBodyMaterial;
+        }
+
+        private static Mesh sphereMesh;
+        private static Mesh cubeMesh;
+
+        /// <summary>
+        /// 基础可视体（2B2）：只创建网格与渲染器，不含 Collider（碰撞体由 Core 的 PrimitiveBody 添加）。
+        /// 阴影设置与 CreatePrimitive 默认值一致（投射 + 接收）。
+        /// </summary>
+        private static GameObject CreateBody(PrimitiveType type, Vector3 scale)
+        {
+            var go = new GameObject(type + "Body");
+            var mf = go.AddComponent<MeshFilter>();
+            mf.sharedMesh = GetPrimitiveMesh(type);
+            var mr = go.AddComponent<MeshRenderer>();
+            mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+            mr.receiveShadows = true;
+            go.transform.localScale = scale;
+            return go;
+        }
+
+        private static void AssignBodyMaterial(GameObject go, Material material)
+        {
+            if (go == null) return;
+            var mr = go.GetComponent<MeshRenderer>();
+            if (mr != null) mr.sharedMaterial = material;
+        }
+
+        /// <summary>取内置基础网格（与 CreatePrimitive 使用的是同一份共享网格）。</summary>
+        private static Mesh GetPrimitiveMesh(PrimitiveType type)
+        {
+            if (type == PrimitiveType.Cube)
+            {
+                if (cubeMesh == null)
+                    cubeMesh = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
+                return cubeMesh;
+            }
+
+            if (sphereMesh == null)
+                sphereMesh = Resources.GetBuiltinResource<Mesh>("Sphere.fbx");
+            return sphereMesh;
         }
 
         /// <summary>

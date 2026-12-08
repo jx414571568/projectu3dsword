@@ -108,8 +108,8 @@ const DATA = {
       tasks: [
         { p:"P0", status:"done", title:"前置：为子弹/碎块碰撞参数补测试基线",
           desc:"docs/review/S3-CollisionBaseline.zh-CN.md。实测关键：SphereCollider 非均匀缩放按最大轴取半径——敌弹视觉 0.18 但碰撞球 0.5，投射物视觉 0.16 但碰撞球 0.45；碎块 BoxCollider 随轴向缩放。" },
-        { p:"P1", status:"todo", title:"2B2 子弹/碎块 CreatePrimitive 外壳下沉",
-          desc:"CreatePrimitive 同时生成 Collider，拉长弹体依赖标准几何。须按基线保持碰撞尺寸/层/刚体参数/owner 忽略，并做 Play Mode 命中冒烟。" },
+        { p:"P1", status:"done", title:"2B2 子弹/碎块 CreatePrimitive 外壳下沉",
+          desc:"新增 Core/PrimitiveBody（只决定碰撞体）+ ShatterVisualServices.CreateBody/AssignBodyMaterial 契约 + ShatterVisualFactory 实现（MeshFilter/MeshRenderer 由表现层创建）。实测新旧路径碰撞体完全一致：敌弹 0.5、投射物 0.45、碎块随缩放；材质与刚体冒烟通过；六套自检全 PASS。" },
       ]
     }
   ],
@@ -120,6 +120,16 @@ const DATA = {
       p: "P2", status: "fixed", area: "文档",
       title: "Sprint 看板 S2 标题显示「暂缓项」",
       desc: "已修正为当前状态。若仍看到旧标题请强制刷新（Ctrl+F5）或确认已拉取最新提交。"
+    }
+  ],
+
+  // Will Do（待决策）：依赖用户拍板才能推进的事项。决策后移入对应 Sprint。
+  willdo: [
+    {
+      id: "W1",
+      title: "角色 / Itsuki 皮肤方案",
+      desc: "Itsuki 低模（4.5 万面）材质已备，骨架缩放与出刀姿态未定；Yuka（1590 tris）已接入待机动画。两者取舍与最终外观方案需要你拍板。代码改动已封存在本地 git stash（wip-character-itsuki-rin），恢复用 git stash apply。",
+      needs: "确定采用哪个角色资产与缩放/骨架处理方案"
     }
   ]
 };
@@ -210,9 +220,27 @@ function archiveView(){
   </section>`;
 }
 
+function willDoView(){
+  const items = DATA.willdo || [];
+  const body = items.length
+    ? items.map(w => `<div class="card p1">
+        <div class="title"><span class="tag p1">待决策</span><span class="id">${esc(w.id)}</span>${esc(w.title)}</div>
+        <div class="desc">${esc(w.desc)}<br><strong>需要你决定：</strong>${esc(w.needs)}</div>
+      </div>`).join("")
+    : `<div class="empty">没有待决策事项。</div>`;
+  return `<section>
+    <div class="sprint-head">
+      <h2>Will Do · 待决策 <span class="tag p1">${items.length}</span></h2>
+      <div class="goal">依赖你拍板才能推进的事项。决策后移入对应 Sprint，并从这里移除。</div>
+    </div>
+    <div class="cols" style="grid-template-columns:1fr;">${body}</div>
+  </section>`;
+}
+
 const TABS = DATA.sprints.map(s => ({ key: s.id, label: s.name.split("·")[0].trim(), count: s.tasks.filter(t => t.status !== "done").length, render: () => sprintView(s) }))
   .concat([
     { key: "BUG", label: "Bug 区", count: DATA.bugs.filter(b => b.status !== "fixed").length, render: bugView, bug: true },
+    { key: "WILLDO", label: "Will Do · 待决策", count: (DATA.willdo || []).length, render: willDoView },
     { key: "ARCHIVE", label: "归档", count: DATA.sprints.filter(s => s.archived).length, render: archiveView }
   ]);
 

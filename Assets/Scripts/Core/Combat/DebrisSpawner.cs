@@ -198,7 +198,8 @@ namespace Sword.Core.Combat
 
         private static DebrisPiece CreatePiece()
         {
-            GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            // 网格/渲染器由表现层工厂创建；BoxCollider(size=1) 由 PrimitiveBody 按基线添加，尺寸随 localScale。
+            GameObject go = PrimitiveBody.Create(PrimitiveType.Cube, Vector3.one);
             go.name = "Debris";
             int debrisLayer = ProjectLayers.DebrisLayer;
             if (debrisLayer >= 0) go.layer = debrisLayer;

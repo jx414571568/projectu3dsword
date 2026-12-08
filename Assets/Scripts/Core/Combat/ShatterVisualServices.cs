@@ -31,6 +31,29 @@ namespace Sword.Core.Combat
         public static Func<GameObject, Mesh, MeshRenderer> AttachMeshVisual;
 
         /// <summary>
+        /// 基础可视体（2B2）：创建只含网格与渲染器的物体并设置 localScale，**不含任何 Collider**。
+        /// 碰撞体由 Core 的 PrimitiveBody 按基线显式添加，保证与旧 CreatePrimitive 路径逐项一致。
+        /// </summary>
+        public static Func<PrimitiveType, Vector3, GameObject> CreateBody;
+
+        /// <summary>给可视体设置共享材质（工厂未注册时调用方回退到 GetComponent&lt;Renderer&gt;）。</summary>
+        public static Action<GameObject, Material> AssignBodyMaterial;
+
+        /// <summary>基础可视体：工厂未注册时返回 null，调用方须回退到 GameObject.CreatePrimitive。</summary>
+        public static GameObject TryCreateBody(PrimitiveType type, Vector3 scale)
+        {
+            return CreateBody == null ? null : CreateBody(type, scale);
+        }
+
+        /// <summary>设置可视体材质：返回 false 表示工厂未注册、未处理。</summary>
+        public static bool TryAssignBodyMaterial(GameObject go, Material material)
+        {
+            if (go == null || AssignBodyMaterial == null) return false;
+            AssignBodyMaterial(go, material);
+            return true;
+        }
+
+        /// <summary>
         /// 把可视外壳挂到物体上。返回 false 表示工厂未注册、未处理，调用方须保留自身的兜底路径。
         /// </summary>
         public static bool TryAttachPrimitiveVisual(GameObject go, PrimitiveType type)

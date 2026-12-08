@@ -28,14 +28,18 @@ namespace Sword.Core.Combat
         public static EnemyBullet Spawn(Vector3 position, Vector3 direction, float speed,
             float damage, float lifetimeSeconds)
         {
-            GameObject go = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            // 网格/渲染器由表现层工厂创建；碰撞体（SphereCollider r=0.5）由 PrimitiveBody 按基线添加。
+            GameObject go = PrimitiveBody.Create(PrimitiveType.Sphere, new Vector3(0.18f, 0.18f, 0.5f));
             go.name = "EnemyBullet";
             int projLayer = ProjectLayers.ProjectileLayer;
             if (projLayer >= 0) go.layer = projLayer;
             go.transform.SetPositionAndRotation(position,
                 Quaternion.LookRotation(direction.normalized));
-            go.transform.localScale = new Vector3(0.18f, 0.18f, 0.5f); // 拉长弹体
-            go.GetComponent<Renderer>().sharedMaterial = BoltMaterial;
+            if (!ShatterVisualServices.TryAssignBodyMaterial(go, BoltMaterial))
+            {
+                Renderer fallbackRenderer = go.GetComponent<Renderer>();
+                if (fallbackRenderer != null) fallbackRenderer.sharedMaterial = BoltMaterial;
+            }
 
             Rigidbody rb = go.AddComponent<Rigidbody>();
             rb.useGravity = false;

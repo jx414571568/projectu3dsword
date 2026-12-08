@@ -24,14 +24,19 @@ namespace Sword.Core.Combat
         public static PlayerProjectile Spawn(Vector3 position, Vector3 direction, float speed,
             float damage, float lifetimeSeconds, Color color, Component owner)
         {
-            GameObject go = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            // 网格/渲染器由表现层工厂创建；碰撞体（SphereCollider r=0.5）由 PrimitiveBody 按基线添加。
+            GameObject go = PrimitiveBody.Create(PrimitiveType.Sphere, new Vector3(0.16f, 0.16f, 0.45f));
             go.name = "PlayerProjectile";
             int layer = ProjectLayers.PlayerProjectileLayer;
             if (layer >= 0) go.layer = layer;
             go.transform.SetPositionAndRotation(position,
                 Quaternion.LookRotation(direction.normalized));
-            go.transform.localScale = new Vector3(0.16f, 0.16f, 0.45f);
-            go.GetComponent<Renderer>().sharedMaterial = GetMaterial(color);
+            Material bodyMat = GetMaterial(color);
+            if (!ShatterVisualServices.TryAssignBodyMaterial(go, bodyMat))
+            {
+                Renderer fallbackRenderer = go.GetComponent<Renderer>();
+                if (fallbackRenderer != null) fallbackRenderer.sharedMaterial = bodyMat;
+            }
 
             Rigidbody rb = go.AddComponent<Rigidbody>();
             rb.useGravity = false;
