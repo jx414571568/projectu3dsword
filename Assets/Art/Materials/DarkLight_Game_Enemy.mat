@@ -29,13 +29,22 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _BandHigh: 0.62
+    - _BandLow: 0.24
+    - _EdgeLineGain: 1.2
+    - _LightGain: 1
     - _OutlineWidth: 0.004
+    - _RimIntensity: 1.6
+    - _RimPower: 4
+    - _RimThreshold: 0.62
     - _ShadeSoftness: 0.006
     - _ShadeThreshold: 0.35
     - _ShadowStrength: 1
     - _TextureInfluence: 0
     m_Colors:
-    - _LitColor: {r: 0.86, g: 0.1, b: 0.07, a: 1}
+    - _LitColor: {r: 0.85, g: 0.12, b: 0.12, a: 1}
+    - _MidColor: {r: 0.54999995, g: 0.56999993, b: 0.6, a: 1}
     - _OutlineColor: {r: 0.22, g: 0.02, b: 0.02, a: 1}
-    - _ShadeColor: {r: 0.1, g: 0.015, b: 0.02, a: 1}
+    - _RimColor: {r: 0.54999995, g: 0.7, b: 1, a: 1}
+    - _ShadeColor: {r: 0.03, g: 0.02, b: 0.03, a: 1}
   m_BuildTextureStacks: []

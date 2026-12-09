@@ -1,24 +1,30 @@
-// DarkLight_CharacterC「darklight 融合版 · 两色平涂」（2026-12-04）：
-// 融合 A（硬二分）与 B（色阶分离）的核心诉求——角色身上**只有两个光照级别**：
-//   明部 = _LitColor 纯色，暗部 = _ShadeColor 纯色；同一级别内部零亮度差。
-// 因此本 shader 刻意**不参与**以下任何会产生块内明暗变化的东西：
-//   ✗ 基础贴图（默认 _TextureInfluence = 0，贴图只作为可选分区遮罩）
-//   ✗ 硬边高光 / 轮廓光 / 边缘光
-//   ✗ 环境光漫反射（明暗两色自己就是最终色，不再叠加）
-//   ✗ 额外光（点光/聚光完全不读取）
-// 只保留两类判定：① 主光 N·L 过窄阈值 → 明/暗；② 主光实时阴影 → 强制落暗部。
-// 描边默认宽度 0（描边是第三色，需要时再开，不属于光照分级）。
+// DarkLight_CharacterC「赛博空间三档版」（2026-12-10 按 RENDER-002 重写）：
+// 与旧版（两色平涂、只吃点光）的区别：
+//   ① 主光改为**方向光**（区域主光），点光完全不参与——墙面灯只做装饰（用户决定 A）
+//   ② 光照分**三档**：亮 _LitColor / 灰 _MidColor / 暗 _ShadeColor，档间硬边
+//   ③ **边缘光只在暗档出现**，并同时勾两条线：
+//        · 暗档剪影外轮廓（fresnel 硬阈值）
+//        · 暗档边界线（对暗档遮罩做屏幕空间求导，覆盖明暗交界与投影边）
+//   ④ 亮档不出现任何边缘光
+// 档内仍然零亮度差：不叠加贴图明暗（_TextureInfluence 默认 0）、不读额外光、不叠环境光。
 Shader "Sword/DarkLight/CharacterC"
 {
     Properties
     {
-        _LitColor ("明部色（纯色）", Color) = (0.94, 0.92, 0.88, 1)
-        _ShadeColor ("暗部色（纯色）", Color) = (0.10, 0.10, 0.17, 1)
+        _LitColor ("亮档色", Color) = (0.75, 0.85, 1.0, 1)
+        _MidColor ("灰档色", Color) = (0.55, 0.57, 0.60, 1)
+        _ShadeColor ("暗档色（沉黑底）", Color) = (0.04, 0.045, 0.06, 1)
 
-        _ShadeThreshold ("明暗阈值 NdotL", Range(0.0, 1.0)) = 0.35
-        _ShadeSoftness ("交界宽度（0=纯硬边）", Range(0.0, 0.3)) = 0.006
-        _ShadowStrength ("阴影并入暗部（1=完全）", Range(0.0, 1.0)) = 1.0
-        _LightGain ("光强→亮面映射（越大越早全亮）", Range(0.1, 8.0)) = 1.0
+        _BandHigh ("亮/灰分界 NdotL", Range(0.0, 1.0)) = 0.65
+        _BandLow ("灰/暗分界 NdotL", Range(0.0, 1.0)) = 0.25
+        _ShadeSoftness ("档间微过渡（0=纯硬边）", Range(0.0, 0.3)) = 0.006
+        _ShadowStrength ("阴影并入暗档（1=完全）", Range(0.0, 1.0)) = 1.0
+
+        _RimColor ("暗部边缘光色", Color) = (0.55, 0.70, 1.0, 1)
+        _RimIntensity ("边缘光强度（0=关闭）", Range(0.0, 4.0)) = 0.0
+        _RimPower ("剪影边缘衰减指数", Range(0.5, 16.0)) = 4.0
+        _RimThreshold ("剪影边缘阈值（step）", Range(0.0, 1.0)) = 0.65
+        _EdgeLineGain ("暗档边界线强度（交界/投影边）", Range(0.0, 4.0)) = 1.0
 
         _BaseMap ("分区遮罩（可选）", 2D) = "white" {}
         _TextureInfluence ("贴图影响（0=完全同色）", Range(0.0, 1.0)) = 0.0
@@ -32,7 +38,7 @@ Shader "Sword/DarkLight/CharacterC"
         Tags { "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline" "Queue" = "Geometry" }
 
         // =====================================================================
-        // Pass 1：前向光照——只输出两色之一，块内不叠加任何亮度项
+        // Pass 1：前向光照——三档纯色 + 暗档边缘光
         // =====================================================================
         Pass
         {
@@ -50,22 +56,24 @@ Shader "Sword/DarkLight/CharacterC"
 
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _SHADOWS_SOFT
-            // darklight 角色由场景点光驱动：新增光照取自 URP 的附加光（点光/聚光），不读方向光
-            #pragma multi_compile_fragment _ _ADDITIONAL_LIGHTS _ADDITIONAL_LIGHTS_VERTEX
-            #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-            #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/CommonMaterial.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _LitColor;
+                float4 _MidColor;
                 float4 _ShadeColor;
-                float  _ShadeThreshold;
+                float  _BandHigh;
+                float  _BandLow;
                 float  _ShadeSoftness;
                 float  _ShadowStrength;
-                float  _LightGain;
+                float4 _RimColor;
+                float  _RimIntensity;
+                float  _RimPower;
+                float  _RimThreshold;
+                float  _EdgeLineGain;
                 float4 _BaseMap_ST;
                 float  _TextureInfluence;
                 float4 _OutlineColor;
@@ -88,6 +96,7 @@ Shader "Sword/DarkLight/CharacterC"
                 float3 positionWS : TEXCOORD0;
                 float3 normalWS   : TEXCOORD1;
                 float2 uv         : TEXCOORD2;
+                float4 shadowCoord : TEXCOORD3;
             };
 
             Varyings Vert(Attributes IN)
@@ -99,6 +108,7 @@ Shader "Sword/DarkLight/CharacterC"
                 OUT.positionWS = posInputs.positionWS;
                 OUT.normalWS = normInputs.normalWS;
                 OUT.uv = TRANSFORM_TEX(IN.uv, _BaseMap);
+                OUT.shadowCoord = GetShadowCoord(posInputs);
                 return OUT;
             }
 
@@ -107,54 +117,34 @@ Shader "Sword/DarkLight/CharacterC"
                 float3 N = normalize(IN.normalWS);
                 float w = max(_ShadeSoftness, 1e-4);
 
-                // ① 在场景点光里找“主导光”：权重 = N·L × 距离衰减 × 光色亮度。
-                //    不用方向光/环境光——角色只被场景里手工摆放的局部点光塑形。
-                float bestWeight = -1.0;
-                float bestNdl = 0.0;
-                float bestPower = 0.0;
-                float bestAtten = 0.0;
-                uint bestIndex = 0;
-                bool hasLight = false;
+                // ① 只有方向主光参与分档（点光/聚光刻意不读——墙面灯仅装饰）
+                Light mainLight = GetMainLight(IN.shadowCoord);
+                float ndl = saturate(dot(N, mainLight.direction));
 
-                uint lightCount = GetAdditionalLightsCount();
-                for (uint li = 0u; li < lightCount; li++)
-                {
-                    Light l = GetAdditionalLight(li, IN.positionWS);
-                    float lum = max(max(l.color.r, l.color.g), l.color.b);
-                    float ndl = saturate(dot(N, l.direction));
-                    float weight = ndl * l.distanceAttenuation * lum;
-                    if (weight > bestWeight)
-                    {
-                        bestWeight = weight;
-                        bestNdl = ndl;
-                        bestIndex = li;
-                        bestAtten = l.distanceAttenuation;
-                        // 光强 → 0..1：衰减 × 色亮度 × 增益，决定亮面有多“亮”
-                        bestPower = saturate(l.distanceAttenuation * lum * _LightGain);
-                        hasLight = true;
-                    }
-                }
+                // ② 实时阴影并入缩放：影子处强制沉到暗档
+                float shadowTerm = lerp(1.0, mainLight.shadowAttenuation, saturate(_ShadowStrength));
+                float tone = ndl * shadowTerm;
 
-                // ② 二分：仍只按主导光的 N·L 过窄阈值切；
-                //    没有点光照到的地方直接是暗部（不再是“全局亮”）。
-                float lit = hasLight ? smoothstep(_ShadeThreshold - w, _ShadeThreshold + w, bestNdl) : 0.0;
+                // ③ 三档量化（硬边）
+                float highMask = smoothstep(_BandHigh - w, _BandHigh + w, tone);
+                float lowMask  = smoothstep(_BandLow  - w, _BandLow  + w, tone);
 
-                // ③ 点光阴影（若该光开了阴影）并入暗部
-                #if defined(_ADDITIONAL_LIGHT_SHADOWS)
-                if (hasLight)
-                {
-                    float addShadow = AdditionalLightRealtimeShadow(bestIndex, IN.positionWS);
-                    lit = min(lit, lerp(1.0, addShadow, saturate(_ShadowStrength)));
-                }
-                #endif
-                lit = smoothstep(0.5 - w, 0.5 + w, lit);
+                float3 col = _ShadeColor.rgb;
+                col = lerp(col, _MidColor.rgb, lowMask);
+                col = lerp(col, _LitColor.rgb, highMask);
 
-                // ④ 亮面颜色随光强线性贴近暗面：光足够强才是完整 _LitColor，
-                //    光越弱越接近 _ShadeColor（贴到 0 时明暗完全消失）。
-                float3 litColor = lerp(_ShadeColor.rgb, _LitColor.rgb, bestPower);
-                float3 col = lerp(_ShadeColor.rgb, litColor, lit);
+                // ④ 边缘光：只在最暗档出现
+                float3 V = normalize(_WorldSpaceCameraPos - IN.positionWS);
+                float fres = pow(1.0 - saturate(dot(N, V)), _RimPower);
+                float silhouette = step(_RimThreshold, fres);
 
-                // ⑤ 可选贴图分区：默认影响为 0（完全同色）
+                float darkMask = 1.0 - lowMask;                  // 最暗档遮罩
+                float border = step(0.5, abs(ddx(darkMask)) + abs(ddy(darkMask))); // 暗档边界（交界 + 投影边）
+
+                float rim = max(silhouette * darkMask, border * saturate(_EdgeLineGain));
+                col += _RimColor.rgb * (_RimIntensity * rim);
+
+                // ⑤ 可选贴图分区：默认影响为 0（保持档内纯色）
                 if (_TextureInfluence > 0.0)
                 {
                     float3 tex = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, IN.uv).rgb;
@@ -167,7 +157,7 @@ Shader "Sword/DarkLight/CharacterC"
         }
 
         // =====================================================================
-        // Pass 2：阴影投射——角色向场景投影（darklight 两套规格的唯一接口）
+        // Pass 2：阴影投射（与旧版一致）
         // =====================================================================
         Pass
         {
@@ -194,11 +184,17 @@ Shader "Sword/DarkLight/CharacterC"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _LitColor;
+                float4 _MidColor;
                 float4 _ShadeColor;
-                float  _ShadeThreshold;
+                float  _BandHigh;
+                float  _BandLow;
                 float  _ShadeSoftness;
                 float  _ShadowStrength;
-                float  _LightGain;
+                float4 _RimColor;
+                float  _RimIntensity;
+                float  _RimPower;
+                float  _RimThreshold;
+                float  _EdgeLineGain;
                 float4 _BaseMap_ST;
                 float  _TextureInfluence;
                 float4 _OutlineColor;

@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: DarkLight_Katana_Player
+  m_Shader: {fileID: 4800000, guid: 9c60a97358644244fa8c03a56af995b6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BandHigh: 0.62
+    - _BandLow: 0.24
+    - _EdgeLineGain: 1.2
+    - _LightGain: 1
+    - _OutlineWidth: 0.004
+    - _RimIntensity: 1.6
+    - _RimPower: 4
+    - _RimThreshold: 0.62
+    - _ShadeSoftness: 0.006
+    - _ShadeThreshold: 0.35
+    - _ShadowStrength: 1
+    - _TextureInfluence: 0
+    m_Colors:
+    - _LitColor: {r: 0.75, g: 0.85, b: 1, a: 1}
+    - _MidColor: {r: 0.54999995, g: 0.56999993, b: 0.6, a: 1}
+    - _OutlineColor: {r: 0.02, g: 0.02, b: 0.03, a: 1}
+    - _RimColor: {r: 0.54999995, g: 0.7, b: 1, a: 1}
+    - _ShadeColor: {r: 0.04, g: 0.045, b: 0.06, a: 1}
+  m_BuildTextureStacks: []
