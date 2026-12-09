@@ -79,9 +79,9 @@
       "desc": "慢放/时停过程中敌弹位置呈跳跃式闪现，不是连续减速。预期：子弹速度按当前流速连续缩放（velocity = baseSpeed × FlowRate，每物理步刷新），而不是按单帧快照处理。注意：改动会影响回放录制/重演的弹道一致性，需一并验证。"
     },
     {
-      "p": "P0", "status": "open", "area": "表现/角色",
-      "title": "角色动作与实际坐标偏移，玩一会儿主角偏很远",
-      "desc": "运行一段时间后玩家视觉与实际碰撞位置明显错位并持续累积。已知线索：皮肤贴地由 CharacterVisualSpawner 在生成时一次性对齐（实测脚底比碰撞体高约 5cm），且 AlignPlaceholdersToController 会整体位移子物体；疑似视觉容器被重复对齐/叠加位移导致累积漂移。需实测定位是视觉偏移还是坐标本身漂移。"
+      "p": "P0", "status": "fixing", "area": "表现/角色",
+      "title": "角色视觉与实际坐标累积偏移（已定位 root motion）",
+      "desc": "根因：Yuka_mecanim 的 Animator 默认勾选 Apply Root Motion，动画里的 Root_M 位置曲线把位移累加到皮肤子物体上，视觉越走越偏而碰撞坐标不动。已修：预制体关闭 applyRootMotion，并在 CharacterVisualSpawner 生成皮肤时强制关闭（防止后续模型再犯）。实测 6 秒皮肤局部位移 0.0000。待长时游玩验证。"
     }
   ],
   "willdo": [

@@ -101,6 +101,9 @@ namespace Sword.Presentation
             {
                 anim.updateMode = AnimatorUpdateMode.UnscaledTime;
                 anim.cullingMode = AnimatorCullingMode.AlwaysAnimate; // 编辑器后台/被遮挡时 idle 也不停
+                // 皮肤是纯表现，位移一律由 PlayerController 决定：root motion 会把动画位移
+                // 累加到这个子物体上，视觉逐渐偏离真实坐标（2026-12-10 实测 Yuka 默认开启）。
+                anim.applyRootMotion = false;
             }
             currentSkin = skin;
             SetPlaceholdersActive(false);

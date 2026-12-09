@@ -2974,7 +2974,7 @@ Animator:
   m_UpdateMode: 0
   m_UpdateFrequencyMode: 0
   m_UpdateFrequency: 0
-  m_ApplyRootMotion: 1
+  m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_WarningMessage: "\nBinding warning: Some generic clip(s) animate transforms that
