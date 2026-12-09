@@ -7,9 +7,9 @@
       "archived": false,
       "tasks": [
         { "p": "P0", "status": "done", "title": "R1 角色 shader 改三档明暗（亮 / 灰 / 暗）", "desc": "DarkLight_CharacterC 重写：tone = NdotL × 阴影，过两个阈值切三档（_BandHigh 0.62 / _BandLow 0.24），三档各一个颜色，档间硬边。同时按决定 A 把主光从点光改为方向光（点光不再参与分档）。" },
-        { "p": "P0", "status": "done", "title": "R2 边缘光从亮部移到暗部", "desc": "只在最暗档出现。剪影线与交界线都改为 fwidth 屏幕像素定宽（_RimWidthPx 3px / _EdgeWidthPx 2px），解决原先 fresnel 随曲率变粗变细、边界细碎的问题。亮档不出现边缘光。" },
+        { "p": "P0", "status": "done", "title": "R2 边缘光从亮部移到暗部", "desc": "只在最暗档出现。剪影线与交界线都用 fwidth 屏幕像素定宽（_RimWidthPx 3px / _EdgeWidthPx 2px），解决 fresnel 随曲率变粗变细、边界细碎的问题。另停用了 HighFidelity Renderer 上的全屏 SceneOutlineFeature——它会给所有轮廓（含亮区）描边，与「亮区不勾边」冲突。" },
         { "p": "P0", "status": "done", "title": "R3 玩家配色落地（蓝白 / 白灰 / 沉黑 + 蓝白边）", "desc": "DarkLight_Game_Player：亮 (0.75,0.85,1.00)、灰 (0.55,0.57,0.60)、暗 (0.04,0.045,0.06)、边 (0.55,0.70,1.00)。Yuka 的 13 个材质槽原为 InternalErrorShader（坏引用），已全部替换：身体/脸/发用玩家材质，katana_a 用独立 DarkLight_Katana_Player。" },
-        { "p": "P1", "status": "done", "title": "R4 敌人配色落地（红 / 红黑 / 沉黑 + 亮红边）", "desc": "DarkLight_Game_Enemy：亮 (0.85,0.12,0.12)、灰 (0.22,0.05,0.06)、暗 (0.03,0.02,0.03)、边亮红 (0.80,0.12,0.12)。四型敌人共用此材质，运行时已确认绑定 CharacterC。" },
+        { "p": "P1", "status": "done", "title": "R4 敌人配色落地（红 / 红黑 / 沉黑 + 亮红边）", "desc": "DarkLight_Game_Enemy：亮 (0.85,0.12,0.12)、灰红黑 (0.26,0.06,0.07)、暗 (0.03,0.02,0.03)、边亮红 (0.85,0.14,0.14)。四型敌人共用此材质。注：首次写入时 shader 尚无 _MidColor/_RimColor 属性，导致这两项一直是默认值（白灰/蓝白），2026-12-10 已补正。" },
         { "p": "P1", "status": "todo", "title": "R5 刀身纹路测试件（直条 + 极慢呼吸）", "desc": "在 katana_Yuka.mat 上加沿刀身的直条自发光，周期 6–10s，亮度压在 Bloom 阈值下避免溢出。目的：先验证观感，后续再改为材质遮罩方案。" },
         { "p": "P1", "status": "todo", "title": "R6 墙面数字化材质（三平面投影变体）", "desc": "CircuitFloor 用 positionWS.xz 平面投影，竖墙会被拉成条纹，必须做 XY/XZ/ZY 三平面版本。墙不吃光，只自发光。" },
         { "p": "P1", "status": "done", "title": "R7 区域主光预设与装饰灯规范", "desc": "主光角度定稿：仰角 16.9°、方位 135°（光从屏幕左上打向右下），替换原先 55° 近顶光导致的\"看不懂\"。墙面灯位高度 2.2–3m 的规范待 R6 一起定。" },
