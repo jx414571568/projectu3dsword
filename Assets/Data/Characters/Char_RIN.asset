@@ -19,4 +19,4 @@ MonoBehaviour:
   movingFlowRate: 1
   moveSpeed: 11
   turnSpeed: 900
-  visualPrefab: {fileID: 0}
+  visualPrefab: {fileID: 145394, guid: f05268847e43474cbe59dafc881a88d7, type: 3}

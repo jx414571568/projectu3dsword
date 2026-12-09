@@ -365,7 +365,7 @@ function archiveView(){
   </section>`;
 }
 
-const TABS = () => DATA.sprints.map(s => ({
+const TABS = () => DATA.sprints.filter(s => !s.archived).map(s => ({
     key: s.id,
     label: s.name.split("·")[0].trim(),
     count: s.tasks.filter(t => t.status !== "done" && !t.archived).length,

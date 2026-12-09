@@ -2,86 +2,69 @@
   "sprints": [
     {
       "id": "S1",
-      "name": "Sprint 1 · 收尾重构与工具链稳定",
-      "goal": "把本轮已动手的重构收口，并让批处理验证不再产生资产噪音。",
+      "name": "Sprint 1 · 美术渲染风格定稿",
+      "goal": "定好美术渲染风格：光照要有明确的落点，确定敌人与玩家各自的渲染方式，以及场景的基本表现。",
       "archived": false,
       "tasks": [
-        {
-          "p": "P0",
-          "status": "done",
-          "title": "统一实体注册表，去掉运行时全场景扫描",
-          "desc": "EnemyBullet.Live 注册表替代 PlayerHealth 热路径扫描；ReplayDirector 保留全量扫描（需含失活实体）。BatchVerify 全 PASS。"
-        },
-        {
-          "p": "P0",
-          "status": "done",
-          "title": "BatchVerify 不再每次重写敌人类型标记",
-          "desc": "根因：标记材质用 Object 引用比较，预制体往返后误判为不同。改为按资产路径判等。连续两次运行第二次 0 次重写。"
-        },
-        {
-          "p": "P0",
-          "status": "done",
-          "title": "提交 4 个敌人预制体的收敛结果",
-          "desc": "随提交 4e18716 入库（仅 6 行 m_Materials GUID 收敛）。"
-        },
-        {
-          "p": "P1",
-          "status": "done",
-          "title": "2B1 切片渲染下沉与视觉验证",
-          "desc": "ShatterVisualFactory.AttachMeshVisual + SliceSpawner 经工厂创建。已在编辑器内确认切片效果。"
-        },
-        {
-          "p": "P1",
-          "status": "done",
-          "title": "处理角色未提交改动（封存）",
-          "desc": "Itsuki 材质、Char_RIN.asset、CharacterConfig.cs、CharacterVisualSpawner.cs 已封存到本地 git stash。"
-        },
-        {
-          "p": "P2",
-          "status": "done",
-          "title": "核查 SliceSpawner.cs「乱码注释」（无需修复）",
-          "desc": "全部 .cs 为合法 UTF-8；所谓乱码是终端按 GB2312 回退解码的显示错误。"
-        }
+        { "p": "P0", "status": "todo", "title": "光照方案：确定光的落点与用途", "desc": "明确主光/补光/点光的落点规则——光打在哪、为什么打在那里、不打哪里。产出：一张光照布置图 + 场景实拍对照。" },
+        { "p": "P0", "status": "todo", "title": "玩家渲染方式定稿", "desc": "当前 Yuka 已接入（约 1.97 高，珍珠白材质）。需确定：材质写法（是否只吃阴影）、描边/轮廓处理、与白色环境的明度关系。" },
+        { "p": "P0", "status": "todo", "title": "敌人渲染方式定稿", "desc": "红系两级材质（Sentry/Bomber/Hulk/SiegeTurret）当前只靠色差区分。需确定：红色阶梯度、可斩物标识、俯视下的可读性。" },
+        { "p": "P1", "status": "todo", "title": "场景基本表现定稿", "desc": "地面/墙体/掩体的材质与明暗规则，背景层次，以及「白色极简 + 阴影塑形」的整体观感基线。" },
+        { "p": "P1", "status": "todo", "title": "产出美术风格样板场景", "desc": "用一屏可重复对照的场景承载上述结论，供后续关卡直接复用，不在每关重复讨论风格。" }
       ]
     },
     {
       "id": "S2",
-      "name": "Sprint 2 · 结构整理",
-      "goal": "降低大文件与职责耦合，为后续功能让路。全部为结构改动，不改玩法行为。",
+      "name": "Sprint 2 · 第一版怪物功能设计",
+      "goal": "确定第一版怪物功能设计：有哪几种怪、各自做什么、玩家如何应对。",
       "archived": false,
       "tasks": [
-        {
-          "p": "P1",
-          "status": "done",
-          "title": "拆分 CampaignAssetGenerator 为三个 partial 文件",
-          "desc": "f55f5c7：.cs（编排/常量/辅助）、.Assets.cs、.Scene.cs。45 成员与 38 常量逐一比对无差异。"
-        },
-        {
-          "p": "P2",
-          "status": "done",
-          "title": "回放导演拆分评估（ReplayDirector 429 行）",
-          "desc": "docs/review/ReplayDirector-Split.zh-CN.md。结论：暂缓拆分（时序与共享游标耦合）。可先搬 SampleTrack、HideAll。"
-        }
+        { "p": "P0", "status": "todo", "title": "梳理现有六型敌人能力与冗余", "desc": "追击者/哨兵/爆裂体/重装/炮台/重狙当前能力重叠度高，需盘点并收敛成第一版真正需要的类型。" },
+        { "p": "P0", "status": "todo", "title": "定义第一版怪物名册与职能", "desc": "每种怪一个明确职能（压迫/封路/远程威胁/自爆陷阱等），并给出玩家应对手段。" },
+        { "p": "P1", "status": "todo", "title": "怪物参数表与数值基线", "desc": "生命、视野、听觉、移动、开火节奏、伤害；对齐战斗节奏目标而非随手填数。" }
       ]
     },
     {
       "id": "S3",
-      "name": "Sprint 3 · 高风险下沉",
-      "goal": "把 Core 中残留的渲染对象创建迁出。风险高，必须先锁住碰撞行为。",
+      "name": "Sprint 3 · 第一组 Demo 关卡",
+      "goal": "完成第一组 demo 关卡：可连续游玩、有明确节奏起伏，能作为后续关卡的模板。",
       "archived": false,
       "tasks": [
-        {
-          "p": "P0",
-          "status": "done",
-          "title": "前置：为子弹/碎块碰撞参数补测试基线",
-          "desc": "docs/review/S3-CollisionBaseline.zh-CN.md。实测：SphereCollider 非均匀缩放按最大轴取半径——敌弹视觉 0.18 但碰撞球 0.5。"
-        },
-        {
-          "p": "P1",
-          "status": "done",
-          "title": "2B2 子弹/碎块 CreatePrimitive 外壳下沉",
-          "desc": "新增 Core/PrimitiveBody（只决定碰撞体）+ ShatterVisualServices.CreateBody/AssignBodyMaterial 契约。新旧路径碰撞体一致：0.5 / 0.45 / 随缩放。六套自检全 PASS。"
-        }
+        { "p": "P0", "status": "todo", "title": "关卡节奏设计（房间/波次/休息点）", "desc": "定义第一关的空间分段与遭遇节奏：哪里教学、哪里加压、哪里给喘息。" },
+        { "p": "P0", "status": "todo", "title": "关卡搭建与敌人布点", "desc": "按 Sprint 2 的名册布点，保证导航连通（NavMesh.CalculatePath 验收）与可斩环境足够。" },
+        { "p": "P1", "status": "todo", "title": "可玩性验收：完整跑通一局", "desc": "从进入关卡到通关回放，全流程无卡死、无穿模、节奏可读。" }
+      ]
+    },
+    {
+      "id": "A1",
+      "name": "已完成 · Sprint 1 收尾重构与工具链稳定",
+      "goal": "把当时已动手的重构收口，并让批处理验证不再产生资产噪音。",
+      "archived": true,
+      "tasks": [
+        { "p": "P0", "status": "done", "title": "统一实体注册表，去掉运行时全场景扫描", "desc": "EnemyBullet.Live 注册表替代 PlayerHealth 热路径扫描。" },
+        { "p": "P0", "status": "done", "title": "BatchVerify 不再每次重写敌人类型标记", "desc": "改为按材质资产路径判等，连续运行第二次 0 次重写。" },
+        { "p": "P1", "status": "done", "title": "2B1 切片渲染下沉与视觉验证", "desc": "ShatterVisualFactory.AttachMeshVisual + SliceSpawner 经工厂创建。" },
+        { "p": "P2", "status": "done", "title": "核查 SliceSpawner.cs「乱码注释」（无需修复）", "desc": "文件为合法 UTF-8，乱码是终端 GB2312 回退解码的显示错误。" }
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "已完成 · Sprint 2 结构整理",
+      "goal": "降低大文件与职责耦合。",
+      "archived": true,
+      "tasks": [
+        { "p": "P1", "status": "done", "title": "拆分 CampaignAssetGenerator 为三个 partial 文件", "desc": "45 成员与 38 常量逐一比对无差异。" },
+        { "p": "P2", "status": "done", "title": "回放导演拆分评估", "desc": "结论：暂缓拆分（时序与共享游标耦合）。可先搬 SampleTrack、HideAll。" }
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "已完成 · Sprint 3 高风险下沉",
+      "goal": "把 Core 中残留的渲染对象创建迁出。",
+      "archived": true,
+      "tasks": [
+        { "p": "P0", "status": "done", "title": "子弹/碎块碰撞基线", "desc": "实测 SphereCollider 非均匀缩放按最大轴取半径：敌弹视觉 0.18 但碰撞球 0.5。" },
+        { "p": "P1", "status": "done", "title": "2B2 子弹/碎块 CreatePrimitive 外壳下沉", "desc": "新增 Core/PrimitiveBody + CreateBody 契约；新旧路径碰撞体一致，六套自检全 PASS。" }
       ]
     }
   ],
@@ -89,9 +72,9 @@
   "willdo": [
     {
       "id": "W1",
-      "title": "角色 / Itsuki 皮肤方案",
-      "desc": "Itsuki 低模（4.5 万面）材质已备，骨架缩放与出刀姿态未定；Yuka（1590 tris）已接入待机动画。代码改动已封存在本地 git stash（wip-character-itsuki-rin）。",
-      "needs": "确定采用哪个角色资产与缩放/骨架处理方案"
+      "title": "角色最终方案待确认（Yuka 已接入可预览）",
+      "desc": "已把 Yuka_mecanim 接入 Char_RIN 皮肤槽并录制预览（screenshots/yuka/yuka_preview.mp4）。实测高约 1.97、与 2.0 碰撞体比例 0.99，脚底比碰撞体底高约 5cm。Itsuki（4.5 万面）仍封存在本地 stash。",
+      "needs": "确认就用 Yuka 定稿（以及是否处理 5cm 悬空与出刀姿态），还是再比较 Itsuki"
     }
   ]
 }
