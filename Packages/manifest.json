@@ -1,7 +1,7 @@
 {
   "dependencies": {
     "cn.tuanjie.ai.generators": "file:../.codely-cli/extensions/TJGenerators/Packages/cn.tuanjie.ai.generators",
-    "cn.tuanjie.codely.bridge": "1.0.96",
+    "cn.tuanjie.codely.bridge": "1.0.97",
     "cn.tuanjie.shadergraph-mcptools": "file:../.codely-cli/extensions/ShaderGraphAI/Packages/cn.tuanjie.shadergraph-mcptools",
     "com.unity.ai.navigation": "1.1.7",
     "com.unity.burst": "1.8.30-t3",
