@@ -22,9 +22,9 @@ Shader "Sword/DarkLight/CharacterC"
 
         _RimColor ("暗部边缘光色", Color) = (0.55, 0.70, 1.0, 1)
         _RimIntensity ("边缘光强度（0=关闭）", Range(0.0, 4.0)) = 0.0
-        _RimPower ("剪影边缘衰减指数", Range(0.5, 16.0)) = 4.0
-        _RimThreshold ("剪影边缘阈值（step）", Range(0.0, 1.0)) = 0.65
-        _EdgeLineGain ("暗档边界线强度（交界/投影边）", Range(0.0, 4.0)) = 1.0
+        _RimWidthPx ("剪影线宽（屏幕像素）", Range(0.5, 10.0)) = 3.0
+        _EdgeWidthPx ("交界线宽（屏幕像素）", Range(0.5, 10.0)) = 2.0
+        _EdgeLineGain ("交界线强度", Range(0.0, 4.0)) = 1.0
 
         _BaseMap ("分区遮罩（可选）", 2D) = "white" {}
         _TextureInfluence ("贴图影响（0=完全同色）", Range(0.0, 1.0)) = 0.0
@@ -71,8 +71,8 @@ Shader "Sword/DarkLight/CharacterC"
                 float  _ShadowStrength;
                 float4 _RimColor;
                 float  _RimIntensity;
-                float  _RimPower;
-                float  _RimThreshold;
+                float  _RimWidthPx;
+                float  _EdgeWidthPx;
                 float  _EdgeLineGain;
                 float4 _BaseMap_ST;
                 float  _TextureInfluence;
@@ -133,15 +133,21 @@ Shader "Sword/DarkLight/CharacterC"
                 col = lerp(col, _MidColor.rgb, lowMask);
                 col = lerp(col, _LitColor.rgb, highMask);
 
-                // ④ 边缘光：只在最暗档出现
+                // ④ 边缘光：只在最暗档出现，线宽按**屏幕像素**定宽
+                //    （用 fwidth 把"跨多少像素"换算成该处的数值宽度，因此不再随曲面曲率变粗变细）
                 float3 V = normalize(_WorldSpaceCameraPos - IN.positionWS);
-                float fres = pow(1.0 - saturate(dot(N, V)), _RimPower);
-                float silhouette = step(_RimThreshold, fres);
+                float ndv = saturate(dot(N, V));
 
-                float darkMask = 1.0 - lowMask;                  // 最暗档遮罩
-                float border = step(0.5, abs(ddx(darkMask)) + abs(ddy(darkMask))); // 暗档边界（交界 + 投影边）
+                // 剪影线：N·V 从 0 到 _RimWidthPx 个像素的跨度
+                float silWidth = fwidth(ndv) * _RimWidthPx;
+                float silhouette = 1.0 - smoothstep(0.0, max(silWidth, 1e-6), ndv);
 
-                float rim = max(silhouette * darkMask, border * saturate(_EdgeLineGain));
+                // 交界线：tone 跨过灰/暗分界 _BandLow 处，同样按像素定宽（同时覆盖投影边）
+                float toneWidth = fwidth(tone) * _EdgeWidthPx;
+                float terminator = 1.0 - smoothstep(0.0, max(toneWidth, 1e-6), abs(tone - _BandLow));
+
+                float darkMask = 1.0 - lowMask;   // 最暗档遮罩
+                float rim = max(silhouette * darkMask, terminator * saturate(_EdgeLineGain));
                 col += _RimColor.rgb * (_RimIntensity * rim);
 
                 // ⑤ 可选贴图分区：默认影响为 0（保持档内纯色）
@@ -192,8 +198,8 @@ Shader "Sword/DarkLight/CharacterC"
                 float  _ShadowStrength;
                 float4 _RimColor;
                 float  _RimIntensity;
-                float  _RimPower;
-                float  _RimThreshold;
+                float  _RimWidthPx;
+                float  _EdgeWidthPx;
                 float  _EdgeLineGain;
                 float4 _BaseMap_ST;
                 float  _TextureInfluence;
