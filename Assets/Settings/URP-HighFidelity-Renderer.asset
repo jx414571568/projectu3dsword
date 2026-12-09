@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58229f51091405842978c3f734148e4a, type: 3}
   m_Name: Scene Outline
   m_EditorClassIdentifier: 
-  m_Active: 1
+  m_Active: 0
   material: {fileID: 2100000, guid: 012054acb186d994391140246dcb62fc, type: 2}
 --- !u!114 &-6816192316015682041
 MonoBehaviour:
