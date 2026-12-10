@@ -43,6 +43,7 @@ Material:
     - _NodeStrength: 0.1
     - _PulseSpeed: 0.06
     - _PulseStrength: 0.1
+    - _ReflectionBlur: 0.004
     - _ReflectionStrength: 0.42
     - _SubDiv: 2
     - _SubIntensity: 0.05
