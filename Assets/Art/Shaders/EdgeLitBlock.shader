@@ -31,7 +31,8 @@ Shader "Sword/EdgeLitBlock"
     SubShader
     {
         Tags { "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline" "Queue" = "Geometry" }
-        Cull Back
+        // 倒角网格的三角形缠绕不保证一致（法线手工给定），关闭背面剔除更稳
+        Cull Off
         ZWrite On
 
         Pass
