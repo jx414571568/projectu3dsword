@@ -119,6 +119,11 @@ namespace Sword.Presentation
             mirrorCamera.transform.rotation = Quaternion.LookRotation(forward, up);
             mirrorCamera.Render();
 
+            // 用镜像相机的视图投影矩阵把世界坐标投影到 RT 的 UV：
+            // 这样采样与「屏幕 UV」无关，不受渲染缩放/截图尺寸影响。
+            Matrix4x4 vp = mirrorCamera.projectionMatrix * mirrorCamera.worldToCameraMatrix;
+            Shader.SetGlobalMatrix("_MirrorVP", vp);
+
             material.SetTexture("_ReflectionTex", target);
         }
     }

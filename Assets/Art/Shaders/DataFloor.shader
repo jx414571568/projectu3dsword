@@ -42,6 +42,7 @@ Shader "Sword/DataFloor"
         _ReflectionTex ("反射贴图（运行时注入）", 2D) = "black" {}
         _ReflectionStrength ("反射强度", Range(0.0, 1.5)) = 0.85
         _ReflectionTint ("反射染色", Color) = (0.55, 0.85, 1.0, 1)
+        _ReflectionBlur ("反射柔化（UV 偏移）", Range(0.0, 0.02)) = 0.004
     }
 
     SubShader
@@ -84,10 +85,14 @@ Shader "Sword/DataFloor"
                 float _FadeEnd;
                 float4 _ReflectionTint;
                 float _ReflectionStrength;
+                float _ReflectionBlur;
             CBUFFER_END
 
             TEXTURE2D(_ReflectionTex);
             SAMPLER(sampler_ReflectionTex);
+
+            // 全局矩阵：镜像相机的视图投影（由 PlanarReflectionMirror 通过 Shader.SetGlobalMatrix 注入）
+            float4x4 _MirrorVP;
 
             struct Attributes
             {
@@ -183,8 +188,20 @@ Shader "Sword/DataFloor"
 
                 // ---- 平面镜反射：按屏幕 UV 采样镜像相机的结果 ----
                 // 水平镜面且镜像相机投影与主相机一致时，倒影落在同一屏幕位置。
-                float2 suv = i.positionCS.xy / _ScaledScreenParams.xy;
-                float3 refl = SAMPLE_TEXTURE2D(_ReflectionTex, sampler_ReflectionTex, suv).rgb;
+                // ---- 平面镜反射：用镜像相机的视图投影矩阵投影世界坐标 ----
+                // 比"屏幕 UV"稳：不受渲染缩放、截图分辨率、相机 targetTexture 影响。
+                float4 clip = mul(_MirrorVP, float4(i.positionWS, 1.0));
+                float2 ruv = clip.xy / max(clip.w, 1e-5);
+                ruv = ruv * 0.5 + 0.5;
+                float3 refl = 0;
+                if (ruv.x > 0 && ruv.x < 1 && ruv.y > 0 && ruv.y < 1)
+                {
+                    // 三tap 竖向模糊：镜面不该像玻璃一样锐利，柔化后线条不会"加倍"
+                    float2 o = float2(0.0, _ReflectionBlur);
+                    refl = SAMPLE_TEXTURE2D(_ReflectionTex, sampler_ReflectionTex, ruv).rgb * 0.5
+                         + SAMPLE_TEXTURE2D(_ReflectionTex, sampler_ReflectionTex, ruv + o).rgb * 0.25
+                         + SAMPLE_TEXTURE2D(_ReflectionTex, sampler_ReflectionTex, ruv - o).rgb * 0.25;
+                }
                 // 用 max 混合：只让"更亮的部分"（发光体、角色边缘）叠上来，
                 // 避免整片暗色墙体把地面染成蓝洗。
                 float3 reflLit = refl * _ReflectionTint.rgb * _ReflectionStrength;
