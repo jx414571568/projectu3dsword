@@ -37,6 +37,11 @@ Shader "Sword/DataFloor"
         _Mode ("模式（0/1/2）", Float) = 0
         _FadeStart ("距离淡出起点（米）", Float) = 45.0
         _FadeEnd ("距离淡出终点（米）", Float) = 150.0
+
+        // ---- 平面镜反射（2026-12-10）：参考 Ghostrunner Cybervoid，地面靠倒影读作"虚拟镜面" ----
+        _ReflectionTex ("反射贴图（运行时注入）", 2D) = "black" {}
+        _ReflectionStrength ("反射强度", Range(0.0, 1.5)) = 0.85
+        _ReflectionTint ("反射染色", Color) = (0.55, 0.85, 1.0, 1)
     }
 
     SubShader
@@ -77,7 +82,12 @@ Shader "Sword/DataFloor"
                 float _Mode;
                 float _FadeStart;
                 float _FadeEnd;
+                float4 _ReflectionTint;
+                float _ReflectionStrength;
             CBUFFER_END
+
+            TEXTURE2D(_ReflectionTex);
+            SAMPLER(sampler_ReflectionTex);
 
             struct Attributes
             {
@@ -170,6 +180,15 @@ Shader "Sword/DataFloor"
                 float camDist = distance(_WorldSpaceCameraPos, i.positionWS);
                 float fade = 1.0 - saturate((camDist - _FadeStart) / max(1.0, _FadeEnd - _FadeStart));
                 col = lerp(_BaseCol.rgb, col, fade);
+
+                // ---- 平面镜反射：按屏幕 UV 采样镜像相机的结果 ----
+                // 水平镜面且镜像相机投影与主相机一致时，倒影落在同一屏幕位置。
+                float2 suv = i.positionCS.xy / _ScaledScreenParams.xy;
+                float3 refl = SAMPLE_TEXTURE2D(_ReflectionTex, sampler_ReflectionTex, suv).rgb;
+                // 用 max 混合：只让"更亮的部分"（发光体、角色边缘）叠上来，
+                // 避免整片暗色墙体把地面染成蓝洗。
+                float3 reflLit = refl * _ReflectionTint.rgb * _ReflectionStrength;
+                col = max(col, reflLit * fade);
 
                 return float4(col, 1.0);
             }
