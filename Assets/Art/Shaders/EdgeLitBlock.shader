@@ -14,6 +14,7 @@ Shader "Sword/EdgeLitBlock"
         _EdgeCol ("棱边光色", Color) = (0.35, 0.75, 0.95, 1)
         _EdgeIntensity ("棱边强度", Range(0.0, 4.0)) = 1.0
         _EdgeWidthPx ("棱边宽度（屏幕像素）", Range(0.5, 8.0)) = 1.5
+        _EdgeMode ("棱线模式（0=全棱 1=只顶/底棱）", Range(0.0, 1.0)) = 1.0
         _BottomBoost ("底边加强（落地感）", Range(0.0, 3.0)) = 0.0
         _TopTint ("顶面微亮（0=关闭）", Range(0.0, 1.0)) = 0.0
         _TopFaceCol ("顶面填充色（实心感）", Color) = (0.055, 0.075, 0.100, 1)
@@ -51,6 +52,7 @@ Shader "Sword/EdgeLitBlock"
                 float4 _EdgeCol;
                 float _EdgeIntensity;
                 float _EdgeWidthPx;
+                float _EdgeMode;
                 float _BottomBoost;
                 float _TopTint;
                 float4 _TopFaceCol;
@@ -105,7 +107,11 @@ Shader "Sword/EdgeLitBlock"
                 float3 dist = abs(abs(p) - 0.5);              // 到各面平面的距离
                 float3 pxWidth = fwidth(p) * _EdgeWidthPx;    // 每轴 N 像素对应的对象空间宽度
                 float3 near = 1.0 - smoothstep(0.0, max(pxWidth, 1e-5), dist);
-                float edge = saturate(near.x * near.y + near.y * near.z + near.x * near.z);
+                // 全棱：12 条都亮（线框感强，反射时会加倍）
+                float allEdges = saturate(near.x * near.y + near.y * near.z + near.x * near.z);
+                // 只顶/底棱：水平环绕的那两圈（y 贴近 ±0.5 且 x 或 z 也贴边）
+                float rimEdges = saturate(near.y * max(near.x, near.z));
+                float edge = lerp(allEdges, rimEdges, saturate(_EdgeMode));
 
                 // 底边加强：贴地那一圈更亮，视觉上"压在地上"，避免读成悬空线框
                 float bottomNear = 1.0 - smoothstep(0.0, max(fwidth(p.y) * 6.0, 1e-4), abs(p.y + 0.5));
