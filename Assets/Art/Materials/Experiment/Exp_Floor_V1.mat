@@ -29,14 +29,14 @@ Material:
     - _FadeStart: 34
     - _JitterBranch: 0.55
     - _JitterMain: 1
-    - _LineStrength: 0.95
+    - _LineStrength: 0.55
     - _PadChance: 0.55
     - _PadSize: 0.22
     - _PadSpacing: 12
-    - _PadStrength: 0.95
+    - _PadStrength: 0.45
     - _PulseLane: 2
     - _PulseSpeed: 0.1
-    - _PulseStrength: 0.18
+    - _PulseStrength: 0.14
     - _SegmentDensity: 0.62
     - _SegmentLength: 7.5
     - _StaggerLength: 18
@@ -45,5 +45,5 @@ Material:
     - _TraceWidth: 0.03
     m_Colors:
     - _BaseCol: {r: 0.02, g: 0.03, b: 0.048, a: 1}
-    - _LineCol: {r: 0.18, g: 0.62, b: 0.78, a: 1}
+    - _LineCol: {r: 0.1, g: 0.34, b: 0.48, a: 1}
   m_BuildTextureStacks: []

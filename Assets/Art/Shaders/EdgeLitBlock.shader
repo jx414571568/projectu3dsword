@@ -14,7 +14,10 @@ Shader "Sword/EdgeLitBlock"
         _EdgeCol ("棱边光色", Color) = (0.35, 0.75, 0.95, 1)
         _EdgeIntensity ("棱边强度", Range(0.0, 4.0)) = 1.0
         _EdgeWidthPx ("棱边宽度（屏幕像素）", Range(0.5, 8.0)) = 1.5
+        _BottomBoost ("底边加强（落地感）", Range(0.0, 3.0)) = 0.0
         _TopTint ("顶面微亮（0=关闭）", Range(0.0, 1.0)) = 0.0
+        _TopFaceCol ("顶面填充色（实心感）", Color) = (0.055, 0.075, 0.100, 1)
+        _TopFaceStrength ("顶面填充强度", Range(0.0, 1.0)) = 0.0
         _FadeStart ("距离淡出起点（米）", Float) = 30.0
         _FadeEnd ("距离淡出终点（米）", Float) = 110.0
     }
@@ -41,7 +44,10 @@ Shader "Sword/EdgeLitBlock"
                 float4 _EdgeCol;
                 float _EdgeIntensity;
                 float _EdgeWidthPx;
+                float _BottomBoost;
                 float _TopTint;
+                float4 _TopFaceCol;
+                float _TopFaceStrength;
                 float _FadeStart;
                 float _FadeEnd;
             CBUFFER_END
@@ -88,10 +94,18 @@ Shader "Sword/EdgeLitBlock"
                 float3 near = 1.0 - smoothstep(0.0, max(pxWidth, 1e-5), dist);
                 float edge = saturate(near.x * near.y + near.y * near.z + near.x * near.z);
 
-                // ③ 顶面微亮（可选）：俯视角下补一点体积感
-                float top = saturate(N.y) * _TopTint;
+                // 底边加强：贴地那一圈更亮，视觉上"压在地上"，避免读成悬空线框
+                float bottomNear = 1.0 - smoothstep(0.0, max(fwidth(p.y) * 6.0, 1e-4), abs(p.y + 0.5));
+                edge *= 1.0 + _BottomBoost * bottomNear;
 
-                col += _EdgeCol.rgb * (edge * _EdgeIntensity) + _BaseCol.rgb * top * 4.0;
+                // ③ 顶面填充：俯视角看到的主要是顶面，全黑会读成"空心线框"；
+                //    给一层很暗但有值的填充，让方块读作实体，同时仍远低于边缘亮度
+                float topFace = saturate(N.y);
+                col = lerp(col, _TopFaceCol.rgb, topFace * _TopFaceStrength);
+                col += _BaseCol.rgb * topFace * _TopTint * 4.0;
+
+                // ③.5 棱边发光（叠在最上层）
+                col += _EdgeCol.rgb * (edge * _EdgeIntensity);
 
                 // ④ 距离淡出
                 float camDist = distance(_WorldSpaceCameraPos, i.positionWS);
