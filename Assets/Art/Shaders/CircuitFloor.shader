@@ -36,6 +36,15 @@ Shader "Sword/CircuitFloor"
 
         _FadeStart ("距离淡出起点（米）", Float) = 26.0
         _FadeEnd ("距离淡出终点（米）", Float) = 95.0
+
+        // ---- 面板分块（2026-12-10：地面从"黑底+线"升级为"拼接板材"） ----
+        _PanelSize ("面板尺寸（米）", Range(2.0, 16.0)) = 6.0
+        _PanelTintVar ("面板明度扰动", Range(0.0, 0.8)) = 0.30
+        _GrooveWidth ("板缝宽度（米）", Range(0.005, 0.2)) = 0.035
+        _GrooveCol ("板缝色", Color) = (0.004, 0.007, 0.012, 1)
+        _GrooveStrength ("板缝强度", Range(0.0, 1.0)) = 1.0
+        _SeamGlowCol ("板缝边缘亮线色", Color) = (0.08, 0.22, 0.30, 1)
+        _SeamGlowStrength ("板缝边缘亮线强度", Range(0.0, 1.0)) = 0.55
     }
 
     SubShader
@@ -76,6 +85,13 @@ Shader "Sword/CircuitFloor"
                 float _PulseLane;
                 float _FadeStart;
                 float _FadeEnd;
+                float _PanelSize;
+                float _PanelTintVar;
+                float _GrooveWidth;
+                float4 _GrooveCol;
+                float _GrooveStrength;
+                float4 _SeamGlowCol;
+                float _SeamGlowStrength;
             CBUFFER_END
 
             struct Attributes
@@ -219,15 +235,34 @@ Shader "Sword/CircuitFloor"
                 float pulse = laneMask * lineX * onX * cutX
                             * pow(saturate(1.0 - abs(phase - 0.5) * 2.0), 40.0) * _PulseStrength;
 
-                float3 col = _BaseCol.rgb;
+                // ---- 面板分块：每块板材有独立明度，板缝压暗、缝边提亮 ----
+                // 目的：让地面读作「拼接的实体板材」，而不是一张贴了线的黑纸
+                float panelSize = max(2.0, _PanelSize);
+                float2 cellUV = p / panelSize;
+                float2 cellIdx = floor(cellUV);
+                float2 cellFrac = cellUV - cellIdx;
+                float panelTint = lerp(1.0 - _PanelTintVar, 1.0 + _PanelTintVar,
+                                       Hash21(cellIdx * 1.7 + 4.3));
+                float3 panelBase = _BaseCol.rgb * panelTint;
+
+                // 板缝（到最近边界的距离，米）
+                float2 edgeDist = min(cellFrac, 1.0 - cellFrac) * panelSize;
+                float nearestEdge = min(edgeDist.x, edgeDist.y);
+                float gw = max(_GrooveWidth, 0.004);
+                float grooveT = 1.0 - smoothstep(gw, gw + aa * 2.0, nearestEdge);
+                float seamT = (1.0 - smoothstep(gw, gw + aa * 3.0, nearestEdge))
+                            * smoothstep(gw * 0.2, gw * 0.9, nearestEdge);
+
+                float3 col = lerp(panelBase, _GrooveCol.rgb, grooveT * _GrooveStrength);
+                col += _SeamGlowCol.rgb * seamT * _SeamGlowStrength;
                 col += _LineCol.rgb * (((traceX + linkX + branchX) * boostX
                                       + (traceZ + linkZ + branchZ) * boostZ) * _LineStrength
                                       + pad * _PadStrength + pulse);
 
-                // ---- 距离淡出：远处回落到基底 ----
+                // ---- 距离淡出：远处回落到面板底色（不再回落到纯 _BaseCol，否则远处面板分块会消失） ----
                 float camDist = distance(_WorldSpaceCameraPos, i.positionWS);
                 float fade = 1.0 - saturate((camDist - _FadeStart) / max(1.0, _FadeEnd - _FadeStart));
-                col = lerp(_BaseCol.rgb, col, fade);
+                col = lerp(panelBase, col, fade);
 
                 return float4(col, 1.0);
             }

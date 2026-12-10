@@ -18,6 +18,12 @@ Shader "Sword/EdgeLitBlock"
         _TopTint ("顶面微亮（0=关闭）", Range(0.0, 1.0)) = 0.0
         _TopFaceCol ("顶面填充色（实心感）", Color) = (0.055, 0.075, 0.100, 1)
         _TopFaceStrength ("顶面填充强度", Range(0.0, 1.0)) = 0.0
+        _VerticalGradPower ("纵向渐变指数（上亮下沉）", Range(0.3, 4.0)) = 1.4
+        _ContactDarken ("底部接触阴影强度", Range(0.0, 1.0)) = 0.0
+        _BevelWidth ("倒角带宽度（对象空间）", Range(0.002, 0.15)) = 0.035
+        _BevelStrength ("倒角带亮度", Range(0.0, 1.0)) = 0.0
+        _FaceNoise ("面噪点幅度", Range(0.0, 0.3)) = 0.0
+        _FaceNoiseScale ("面噪点密度", Range(1.0, 80.0)) = 24.0
         _FadeStart ("距离淡出起点（米）", Float) = 30.0
         _FadeEnd ("距离淡出终点（米）", Float) = 110.0
     }
@@ -48,6 +54,12 @@ Shader "Sword/EdgeLitBlock"
                 float _TopTint;
                 float4 _TopFaceCol;
                 float _TopFaceStrength;
+                float _VerticalGradPower;
+                float _ContactDarken;
+                float _BevelWidth;
+                float _BevelStrength;
+                float _FaceNoise;
+                float _FaceNoiseScale;
                 float _FadeStart;
                 float _FadeEnd;
             CBUFFER_END
@@ -98,11 +110,34 @@ Shader "Sword/EdgeLitBlock"
                 float bottomNear = 1.0 - smoothstep(0.0, max(fwidth(p.y) * 6.0, 1e-4), abs(p.y + 0.5));
                 edge *= 1.0 + _BottomBoost * bottomNear;
 
-                // ③ 顶面填充：俯视角看到的主要是顶面，全黑会读成"空心线框"；
-                //    给一层很暗但有值的填充，让方块读作实体，同时仍远低于边缘亮度
+                // ③ 顶面填充 + 纵向渐变：
+                //    俯视主要看顶面，全黑会读成空心线框；
+                //    侧面再叠一条"上亮下沉"的纵向渐变，暗示光从上方落下，避免整块平涂。
                 float topFace = saturate(N.y);
                 col = lerp(col, _TopFaceCol.rgb, topFace * _TopFaceStrength);
+
+                float vy = saturate(p.y + 0.5);                       // 0=底 1=顶
+                float grad = pow(vy, max(_VerticalGradPower, 0.3));
+                float sideMask = 1.0 - topFace;                       // 侧面才走渐变
+                col = lerp(col, col * lerp(0.35, 1.6, grad), sideMask);
+
+                // 接触阴影：贴地那一段压暗，读作"压在地上"而非悬浮
+                float contact = 1.0 - smoothstep(0.0, 0.35, vy);
+                col *= 1.0 - _ContactDarken * contact;
+
                 col += _BaseCol.rgb * topFace * _TopTint * 4.0;
+
+                // ③.4 倒角带：棱边内侧一圈柔和的亮带，读作"倒角反光"，避免纯平面板
+                float nearestFace = min(min(dist.x, dist.y), dist.z);
+                float bevel = 1.0 - smoothstep(_BevelWidth * 0.25, _BevelWidth, nearestFace);
+                col += _EdgeCol.rgb * (bevel * _BevelStrength);
+
+                // ③.45 面噪点：打掉平涂感（低频，不闪烁）
+                if (_FaceNoise > 0.0)
+                {
+                    float n = frac(sin(dot(floor(p * _FaceNoiseScale), float3(12.9898, 78.233, 37.719))) * 43758.5453);
+                    col *= 1.0 + (n - 0.5) * _FaceNoise;
+                }
 
                 // ③.5 棱边发光（叠在最上层）
                 col += _EdgeCol.rgb * (edge * _EdgeIntensity);

@@ -25,25 +25,32 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _FadeEnd: 120
-    - _FadeStart: 34
+    - _FadeEnd: 140
+    - _FadeStart: 40
+    - _GrooveStrength: 1
+    - _GrooveWidth: 0.035
     - _JitterBranch: 0.55
     - _JitterMain: 1
-    - _LineStrength: 0.55
+    - _LineStrength: 0.65
     - _PadChance: 0.55
     - _PadSize: 0.22
     - _PadSpacing: 12
-    - _PadStrength: 0.45
+    - _PadStrength: 0.55
+    - _PanelSize: 6
+    - _PanelTintVar: 0.3
     - _PulseLane: 2
     - _PulseSpeed: 0.1
     - _PulseStrength: 0.14
+    - _SeamGlowStrength: 0.55
     - _SegmentDensity: 0.62
     - _SegmentLength: 7.5
     - _StaggerLength: 18
-    - _TraceCoverage: 0.62
+    - _TraceCoverage: 0.55
     - _TraceSpacing: 3
-    - _TraceWidth: 0.03
+    - _TraceWidth: 0.034
     m_Colors:
-    - _BaseCol: {r: 0.02, g: 0.03, b: 0.048, a: 1}
-    - _LineCol: {r: 0.1, g: 0.34, b: 0.48, a: 1}
+    - _BaseCol: {r: 0.03, g: 0.04, b: 0.056, a: 1}
+    - _GrooveCol: {r: 0.01, g: 0.014, b: 0.02, a: 1}
+    - _LineCol: {r: 0.16, g: 0.5, b: 0.66, a: 1}
+    - _SeamGlowCol: {r: 0.07, g: 0.18, b: 0.24, a: 1}
   m_BuildTextureStacks: []
