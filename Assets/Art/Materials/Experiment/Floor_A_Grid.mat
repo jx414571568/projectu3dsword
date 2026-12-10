@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Floor_A_Grid
+  m_Shader: {fileID: 4800000, guid: e41583d7aa2a65b4284051df1a037afc, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _CellSize: 2
+    - _FadeEnd: 150
+    - _FadeStart: 45
+    - _HaloWidth: 0.05
+    - _LaneSpacing: 1.6
+    - _LaneStrength: 0
+    - _LineIntensity: 1.7
+    - _LineWidth: 0.026
+    - _Mode: 0
+    - _NodeSize: 0.085
+    - _NodeSpacing: 6
+    - _NodeStrength: 0.9
+    - _PulseSpeed: 0.06
+    - _PulseStrength: 0.1
+    - _SubDiv: 2
+    - _SubIntensity: 0.22
+    m_Colors:
+    - _BaseCol: {r: 0.004, g: 0.006, b: 0.01, a: 1}
+    - _LaneCol: {r: 0.29999998, g: 0.85, b: 1.2, a: 1}
+    - _LineCol: {r: 0.18, g: 0.72, b: 1, a: 1}
+    - _NodeCol: {r: 0.54999995, g: 0.95, b: 1.3, a: 1}
+  m_BuildTextureStacks: []
