@@ -36,10 +36,10 @@ Material:
     - _GrooveDarken: 0.95
     - _ReflectionBlur: 0.004
     - _ReflectionStrength: 1.15
-    - _SideDarken: 0.72
-    - _TintStrength: 0.85
-    - _TopLight: 0.65
+    - _SideDarken: 0.78
+    - _TintStrength: 0.75
+    - _TopLight: 0.5
     m_Colors:
-    - _BaseCol: {r: 0.085, g: 0.105, b: 0.135, a: 1}
+    - _BaseCol: {r: 0.07, g: 0.085, b: 0.105, a: 1}
     - _ReflectionTint: {r: 0.62, g: 0.9, b: 1, a: 1}
   m_BuildTextureStacks: []
