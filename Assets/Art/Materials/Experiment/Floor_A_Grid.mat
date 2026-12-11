@@ -38,6 +38,8 @@ Material:
     - _GrooveDarken: 0.92
     - _GrooveWidth: 0.1
     - _HaloWidth: 0.03
+    - _HotPanelBoost: 0.14
+    - _HotPanelChance: 0.12
     - _LaneSpacing: 1.6
     - _LaneStrength: 0
     - _LineIntensity: 0.28
@@ -51,7 +53,7 @@ Material:
     - _PulseSpeed: 0.06
     - _PulseStrength: 0.1
     - _ReflectionBlur: 0.004
-    - _ReflectionStrength: 0.5
+    - _ReflectionStrength: 0.75
     - _SubDiv: 2
     - _SubIntensity: 0.05
     - _TopEdgeStrength: 0

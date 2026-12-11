@@ -47,6 +47,8 @@ Shader "Sword/DataFloor"
         _GlowSeamWidth ("发光缝宽度（米）", Range(0.005, 0.15)) = 0.035
         _GlowSeamStrength ("发光缝强度", Range(0.0, 3.0)) = 0.8
         _MosaicGrain ("石板颗粒强度", Range(0.0, 0.4)) = 0.06
+        _HotPanelChance ("亮板比例", Range(0.0, 0.5)) = 0.08
+        _HotPanelBoost ("亮板提亮量", Range(0.0, 2.0)) = 0.35
 
         // ---- 平面镜反射（2026-12-10）：参考 Ghostrunner Cybervoid，地面靠倒影读作"虚拟镜面" ----
         _ReflectionTex ("反射贴图（运行时注入）", 2D) = "black" {}
@@ -101,6 +103,8 @@ Shader "Sword/DataFloor"
                 float _GlowSeamWidth;
                 float _GlowSeamStrength;
                 float _MosaicGrain;
+                float _HotPanelChance;
+                float _HotPanelBoost;
                 float4 _ReflectionTint;
                 float _ReflectionStrength;
                 float _ReflectionBlur;
@@ -196,6 +200,11 @@ Shader "Sword/DataFloor"
                     // 颗粒：打掉"平涂"感
                     float grain = frac(sin(dot(floor(p * 24.0), float3(12.9898, 78.233, 37.719))) * 43758.5453);
                     mosaicCol *= 1.0 + (grain - 0.5) * _MosaicGrain;
+
+                    // 亮板：少数石板明显更亮，形成节奏（参考里"部分板发光"的做法）
+                    float hot = step(1.0 - _HotPanelChance,
+                                     frac(sin(dot(cellIdx + 19.3, float2(43.7, 21.1))) * 38172.13));
+                    mosaicCol += _LineCol.rgb * (hot * _HotPanelBoost);
                 }
 
                 // 主网格（模式 0/1）
