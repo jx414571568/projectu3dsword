@@ -34,9 +34,19 @@ Shader "Sword/DataFloor"
         _PulseSpeed ("扫描速度", Range(0.0, 2.0)) = 0.06
         _PulseStrength ("扫描强度", Range(0.0, 1.0)) = 0.12
 
-        _Mode ("模式（0/1/2）", Float) = 0
+        _Mode ("模式（0=网格 1=跑道 2=数据石板拼贴）", Float) = 0
         _FadeStart ("距离淡出起点（米）", Float) = 45.0
         _FadeEnd ("距离淡出终点（米）", Float) = 150.0
+
+        // ---- 数据石板拼贴（2026-12-10，参考 Cyberpunk 数据空间地面：大小不一的发光方块 + 凹槽）----
+        _MosaicTintVar ("石板明度差", Range(0.0, 0.9)) = 0.55
+        _GrooveWidth ("凹槽宽度（米）", Range(0.01, 0.35)) = 0.09
+        _GrooveDarken ("凹槽压暗", Range(0.0, 1.0)) = 0.85
+        _TopEdgeStrength ("上棱提亮", Range(0.0, 2.0)) = 0.45
+        _GlowSeamChance ("发光缝比例", Range(0.0, 0.6)) = 0.10
+        _GlowSeamWidth ("发光缝宽度（米）", Range(0.005, 0.15)) = 0.035
+        _GlowSeamStrength ("发光缝强度", Range(0.0, 3.0)) = 0.8
+        _MosaicGrain ("石板颗粒强度", Range(0.0, 0.4)) = 0.06
 
         // ---- 平面镜反射（2026-12-10）：参考 Ghostrunner Cybervoid，地面靠倒影读作"虚拟镜面" ----
         _ReflectionTex ("反射贴图（运行时注入）", 2D) = "black" {}
@@ -83,6 +93,14 @@ Shader "Sword/DataFloor"
                 float _Mode;
                 float _FadeStart;
                 float _FadeEnd;
+                float _MosaicTintVar;
+                float _GrooveWidth;
+                float _GrooveDarken;
+                float _TopEdgeStrength;
+                float _GlowSeamChance;
+                float _GlowSeamWidth;
+                float _GlowSeamStrength;
+                float _MosaicGrain;
                 float4 _ReflectionTint;
                 float _ReflectionStrength;
                 float _ReflectionBlur;
@@ -133,8 +151,54 @@ Shader "Sword/DataFloor"
                 float2 p = i.positionWS.xz;
                 float3 col = _BaseCol.rgb;
 
-                // 主网格
+                // ================= 数据石板拼贴（模式 2） =================
+                // 参考 Cyberpunk 数据空间地面：大小不一的发光方块拼成台地，
+                // 每块明度不同、板缝压暗成凹槽、少数板的上棱受光、极少数缝隙发光。
                 float cell = max(0.5, _CellSize);
+                float3 mosaicCol = _BaseCol.rgb;
+                if (_Mode > 1.5)
+                {
+                    float2 cellCoord = p / cell;
+                    float2 cellIdx = floor(cellCoord);
+                    float2 cellFrac = cellCoord - cellIdx;
+
+                    // 每块板的明度随机（低对比，避免花）
+                    float tint = lerp(1.0 - _MosaicTintVar, 1.0 + _MosaicTintVar,
+                                      frac(sin(dot(cellIdx, float2(12.9898, 78.233))) * 43758.5453));
+                    mosaicCol = _BaseCol.rgb * tint;
+
+                    // 到板缝的距离（米）
+                    float2 edgeDist = min(cellFrac, 1.0 - cellFrac) * cell;
+                    float nearest = min(edgeDist.x, edgeDist.y);
+                    float gw = max(_GrooveWidth, 0.005);
+
+                    // 凹槽：靠近边界压暗，读作板与板之间的缝
+                    float groove = 1.0 - smoothstep(gw * 0.35, gw, nearest);
+                    mosaicCol *= 1.0 - groove * _GrooveDarken;
+
+                    // 上棱受光：只有部分板受光（hash 挑选），否则每块都亮又变回网格
+                    float litPick = step(0.55, frac(sin(dot(cellIdx + 3.1, float2(23.14, 9.27))) * 12743.21));
+                    float topEdge = (1.0 - smoothstep(0.0, gw * 0.55, edgeDist.y)) * litPick;
+                    mosaicCol += _LineCol.rgb * (topEdge * _TopEdgeStrength);
+
+                    // 粗板层：6m 级的明度扰动，制造"大小不一"的台地感
+                    float2 coarseIdx = floor(p / (cell * 2.5));
+                    float coarseTint = lerp(0.85, 1.15,
+                        frac(sin(dot(coarseIdx + 11.7, float2(31.7, 17.3))) * 9631.57));
+                    mosaicCol *= coarseTint;
+
+                    // 发光缝：少数板的缝隙漏光
+                    float seamPick = step(1.0 - _GlowSeamChance,
+                                          frac(sin(dot(cellIdx + 7.3, float2(39.3468, 11.135))) * 24634.6345));
+                    float seam = 1.0 - smoothstep(0.0, max(_GlowSeamWidth, 0.004), nearest);
+                    mosaicCol += _LineCol.rgb * (seam * seamPick * _GlowSeamStrength);
+
+                    // 颗粒：打掉"平涂"感
+                    float grain = frac(sin(dot(floor(p * 24.0), float3(12.9898, 78.233, 37.719))) * 43758.5453);
+                    mosaicCol *= 1.0 + (grain - 0.5) * _MosaicGrain;
+                }
+
+                // 主网格（模式 0/1）
                 float dMain = GridDist(p, cell);
                 float mainLine = LineMask(dMain, _LineWidth, _HaloWidth);
 
@@ -147,7 +211,10 @@ Shader "Sword/DataFloor"
                 }
 
                 float lines = max(mainLine, subLine);
-                col += _LineCol.rgb * (_LineIntensity * lines);
+                // 模式 2 关闭网格，改由石板本身承载
+                float gridWeight = step(_Mode, 1.5);
+                col += _LineCol.rgb * (_LineIntensity * lines) * gridWeight;
+                col = lerp(col, mosaicCol, step(1.5, _Mode));
 
                 // 交叉节点：只在主网格交点
                 if (_NodeStrength > 0.0)
