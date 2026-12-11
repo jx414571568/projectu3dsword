@@ -33,13 +33,13 @@ Material:
     - _FadeEnd: 150
     - _FadeStart: 45
     - _Grain: 0.05
-    - _GrooveDarken: 0.92
+    - _GrooveDarken: 0.95
     - _ReflectionBlur: 0.004
-    - _ReflectionStrength: 0.85
-    - _SideDarken: 0.68
-    - _TintStrength: 0.75
-    - _TopLight: 0.55
+    - _ReflectionStrength: 1.15
+    - _SideDarken: 0.72
+    - _TintStrength: 0.85
+    - _TopLight: 0.65
     m_Colors:
     - _BaseCol: {r: 0.085, g: 0.105, b: 0.135, a: 1}
-    - _ReflectionTint: {r: 0.54999995, g: 0.85, b: 1, a: 1}
+    - _ReflectionTint: {r: 0.62, g: 0.9, b: 1, a: 1}
   m_BuildTextureStacks: []
