@@ -40,7 +40,7 @@ Material:
     - _TopTint: 0
     - _VerticalGradPower: 1.4
     m_Colors:
-    - _BaseCol: {r: 0.006, g: 0.008, b: 0.012, a: 1}
-    - _EdgeCol: {r: 0.16, g: 0.34, b: 0.46, a: 1}
-    - _TopFaceCol: {r: 0.02, g: 0.026, b: 0.034, a: 1}
+    - _BaseCol: {r: 0.004, g: 0.005, b: 0.008, a: 1}
+    - _EdgeCol: {r: 0.12, g: 0.26, b: 0.38, a: 1}
+    - _TopFaceCol: {r: 0.007, g: 0.009, b: 0.012, a: 1}
   m_BuildTextureStacks: []

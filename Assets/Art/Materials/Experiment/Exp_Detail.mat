@@ -31,7 +31,7 @@ Material:
     - _ContactDarken: 0
     - _EdgeIntensity: 1
     - _EdgeMode: 1
-    - _EdgeWidthPx: 1.2
+    - _EdgeWidthPx: 1.25
     - _FaceNoise: 0
     - _FaceNoiseScale: 24
     - _FadeEnd: 110
@@ -40,7 +40,7 @@ Material:
     - _TopTint: 0
     - _VerticalGradPower: 1.4
     m_Colors:
-    - _BaseCol: {r: 0.012, g: 0.016, b: 0.022, a: 1}
-    - _EdgeCol: {r: 0.16, g: 0.34, b: 0.44, a: 1}
-    - _TopFaceCol: {r: 0.028, g: 0.036, b: 0.048, a: 1}
+    - _BaseCol: {r: 0.007, g: 0.009, b: 0.013, a: 1}
+    - _EdgeCol: {r: 0.13, g: 0.3, b: 0.42, a: 1}
+    - _TopFaceCol: {r: 0.008, g: 0.01, b: 0.014, a: 1}
   m_BuildTextureStacks: []

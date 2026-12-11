@@ -29,9 +29,9 @@ Material:
     - _BevelWidth: 0.035
     - _BottomBoost: 0.9
     - _ContactDarken: 0.85
-    - _EdgeIntensity: 1.6
+    - _EdgeIntensity: 1
     - _EdgeMode: 1
-    - _EdgeWidthPx: 1.8
+    - _EdgeWidthPx: 1.25
     - _FaceNoise: 0.03
     - _FaceNoiseScale: 26
     - _FadeEnd: 110
@@ -40,7 +40,7 @@ Material:
     - _TopTint: 0
     - _VerticalGradPower: 1.2
     m_Colors:
-    - _BaseCol: {r: 0.02, g: 0.026, b: 0.036, a: 1}
-    - _EdgeCol: {r: 0.55, g: 0.9, b: 1.2, a: 1}
-    - _TopFaceCol: {r: 0.135, g: 0.165, b: 0.195, a: 1}
+    - _BaseCol: {r: 0.011, g: 0.015, b: 0.021, a: 1}
+    - _EdgeCol: {r: 0.36, g: 0.84, b: 1.28, a: 1}
+    - _TopFaceCol: {r: 0.028, g: 0.034, b: 0.042, a: 1}
   m_BuildTextureStacks: []

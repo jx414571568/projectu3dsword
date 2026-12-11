@@ -25,15 +25,22 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
+    - _BevelStrength: 0
+    - _BevelWidth: 0.035
     - _BottomBoost: 0
+    - _ContactDarken: 0
     - _EdgeIntensity: 2.2
+    - _EdgeMode: 1
     - _EdgeWidthPx: 2.4
+    - _FaceNoise: 0
+    - _FaceNoiseScale: 24
     - _FadeEnd: 110
     - _FadeStart: 30
-    - _TopFaceStrength: 0
+    - _TopFaceStrength: 1
     - _TopTint: 0
+    - _VerticalGradPower: 1.4
     m_Colors:
-    - _BaseCol: {r: 0.002, g: 0.003, b: 0.005, a: 1}
-    - _EdgeCol: {r: 0.45, g: 0.86, b: 1, a: 1}
-    - _TopFaceCol: {r: 0.054999977, g: 0.07499998, b: 0.09999997, a: 1}
+    - _BaseCol: {r: 0.001, g: 0.002, b: 0.003, a: 1}
+    - _EdgeCol: {r: 0.38, g: 0.8, b: 1.05, a: 1}
+    - _TopFaceCol: {r: 0.012, g: 0.016, b: 0.021, a: 1}
   m_BuildTextureStacks: []
