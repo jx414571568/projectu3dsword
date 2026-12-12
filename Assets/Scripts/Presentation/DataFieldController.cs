@@ -32,7 +32,7 @@ namespace Sword.Presentation
 
         [Header("导航（按到路径距离的密度走廊）")]
         [SerializeField] private bool navActive = true;
-        [SerializeField] private float navRadius = 3.5f;
+        [SerializeField] private float navRadius = 1.5f;
         [SerializeField] private float navFadeSpeed = 2.5f;
 
         private static readonly int ID_PlayerPos = Shader.PropertyToID("_DataPlayerPos");
