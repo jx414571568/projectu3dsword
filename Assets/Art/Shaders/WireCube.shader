@@ -1,9 +1,9 @@
-// WireCube（2026-12-12 v4）：数据方块 + 4 级 LOD（+导航按到路径距离的密度）+ 电子流闪烁（受时停）。
-//   · 稀疏：玩家 _DataSparseRadius(10m) 内，越近越多，但**整体是稀疏量级**（× _DataSparseStrength≈0.35）
-//   · 标准：神龛附近**密集**（× _DataAttnStrength≈1.0），越近越密
-//   · 导航：**按到[玩家→神龛]路径的距离**决定密度——离路径越近越密，越远越稀；_NavAlpha 控制整体显隐
+// WireCube（2026-12-12 v6）：数据方块 + 4 级 LOD（+导航按到路径距离的密度）+ 电子流闪烁（受时停）。
+//   · 稀疏：玩家 _DataSparseRadius 内，越近越多，但**整体稀疏量级**（× _DataSparseStrength）
+//   · 标准：神龛附近**密集**（× _DataAttnStrength），越近越密
+//   · 导航：按到[玩家→神龛]路径距离决定密度（越近越密），再 × _DataNavStrength 单独调导航密度
 //   · 稀疏/标准/导航取 max；都为 0 = 无
-//   · 每块 _Rnd 作为密度阈值：可见 = smoothstep(_Rnd-0.1,_Rnd+0.1, d)
+//   · 每块 _Rnd（MPB，由 DataFieldController 每次加载重刷）作密度阈值
 //   · 闪烁用 _DataTime（游戏时间，时停冻结）
 Shader "Sword/WireCube"
 {
@@ -70,6 +70,7 @@ Shader "Sword/WireCube"
             float4 _DataNavFrom;
             float4 _DataNavTo;
             float  _DataNavRadius;
+            float  _DataNavStrength;
             float  _DataLodOn;
             float  _DataTime;
             float  _NavAlpha;
@@ -106,26 +107,22 @@ Shader "Sword/WireCube"
                 float3 col = _EdgeCol.rgb * (glow * fade) + _FaceCol.rgb * (_FaceAlpha * fade);
                 float alpha = saturate(edge * fade + _FaceAlpha * fade);
 
-                // --- 数据分级密度 ---
                 float lodV = 1.0;
                 if (_LodMode < 0.5)
                 {
-                    // 稀疏：玩家附近，量级压低（稀疏）
                     float dp = distance(i.positionWS, _DataPlayerPos.xyz);
                     float dSparse = (1.0 - saturate(dp / max(_DataSparseRadius, 1e-3))) * _DataSparseStrength;
 
-                    // 标准：神龛附近，密集
                     float da = distance(i.positionWS, _DataAttnPos.xyz);
                     float dStd = (1.0 - saturate(da / max(_DataAttnRadius, 1e-3))) * _DataAttnStrength;
 
-                    // 导航：到 [玩家→神龛] 路径（XZ 线段）的距离，越近越密
                     float2 P = i.positionWS.xz;
                     float2 A = _DataNavFrom.xz;
                     float2 B = _DataNavTo.xz;
                     float2 AB = B - A;
                     float t = saturate(dot(P - A, AB) / max(dot(AB, AB), 1e-4));
                     float dPath = length(P - (A + AB * t));
-                    float dNav = (1.0 - saturate(dPath / max(_DataNavRadius, 1e-3))) * saturate(_NavAlpha);
+                    float dNav = (1.0 - saturate(dPath / max(_DataNavRadius, 1e-3))) * saturate(_NavAlpha) * _DataNavStrength;
 
                     float d = max(max(dSparse, dStd), dNav);
                     float v = smoothstep(_Rnd - 0.10, _Rnd + 0.10, d);

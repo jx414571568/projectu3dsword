@@ -3,13 +3,14 @@ using UnityEngine;
 namespace Sword.Presentation
 {
     /// <summary>
-    /// 数据方块场控制器（2026-12-12 v5）：驱动 WireCube 的 4 级显示 LOD 与电子流闪烁。
+    /// 数据方块场控制器（2026-12-12 v6）：驱动 WireCube 的 4 级显示 LOD 与电子流闪烁。
     /// 分级（shader 内取 max）：稀疏=玩家附近(稀疏量级) / 标准=神龛附近(密集) / 导航=到[玩家→神龛]路径的距离密度；全 0=无。
     /// 闪烁 _DataTime=TimeSystem.GameTime（时停冻结），无 TimeSystem 回退编辑器时间。
     ///
-    /// 关键：每块方块的 _Rnd（密度阈值）存在 MaterialPropertyBlock 里，而 **MPB 不会被序列化**，
-    /// 场景保存/重载后会丢（回落到材质默认 0.5 → 稀疏块全被挡掉）。因此本组件在 OnEnable 里
-    /// **按子物体序号确定性地重刷每块 _Rnd**（序号稳定），确保每次加载都恢复稀疏密度。
+    /// 关键：每块方块的 _Rnd（密度阈值）存在 MaterialPropertyBlock 里，而 MPB **不会被序列化**，
+    /// 场景保存/重载会丢（回落材质默认 0.5 → 稀疏块被挡掉）。故本组件在 OnEnable 里按子物体序号
+    /// 确定性地重刷每块 _Rnd（序号稳定），确保每次加载都恢复。
+    /// 导航密度的独立调节用 navStrength（只作用于导航项，不影响稀疏/标准）。
     /// </summary>
     [ExecuteAlways]
     [DisallowMultipleComponent]
@@ -20,7 +21,7 @@ namespace Sword.Presentation
         [SerializeField] private Transform shrine;
 
         [Header("稀疏：玩家附近（量级压低）")]
-        [SerializeField] private float sparseRadius = 10f;
+        [SerializeField] private float sparseRadius = 4.2f;
         [SerializeField, Range(0f, 1f)] private float sparseStrength = 0.35f;
 
         [Header("标准：神龛注意力区（密集）")]
@@ -29,7 +30,8 @@ namespace Sword.Presentation
 
         [Header("导航（按到路径距离的密度走廊）")]
         [SerializeField] private bool navActive = true;
-        [SerializeField] private float navRadius = 1.5f;
+        [SerializeField] private float navRadius = 0.5f;
+        [SerializeField, Range(0f, 1f)] private float navStrength = 0.5f;
         [SerializeField] private float navFadeSpeed = 2.5f;
 
         private static readonly int ID_PlayerPos = Shader.PropertyToID("_DataPlayerPos");
@@ -41,6 +43,7 @@ namespace Sword.Presentation
         private static readonly int ID_NavFrom = Shader.PropertyToID("_DataNavFrom");
         private static readonly int ID_NavTo = Shader.PropertyToID("_DataNavTo");
         private static readonly int ID_NavR = Shader.PropertyToID("_DataNavRadius");
+        private static readonly int ID_NavS = Shader.PropertyToID("_DataNavStrength");
         private static readonly int ID_LodOn = Shader.PropertyToID("_DataLodOn");
         private static readonly int ID_DataTime = Shader.PropertyToID("_DataTime");
         private static readonly int ID_NavAlpha = Shader.PropertyToID("_NavAlpha");
@@ -68,6 +71,7 @@ namespace Sword.Presentation
         /// <summary>编辑期显式刷新（本后台编辑器 ExecuteAlways 的 Update 不 tick）：重刷每块 _Rnd + 全局。</summary>
         public void ApplyNow()
         {
+            cubeRenderers = null;
             CacheCubes();
             ApplyPerCubeRnd();
             ApplyGlobals();
@@ -123,6 +127,7 @@ namespace Sword.Presentation
             Shader.SetGlobalVector(ID_NavFrom, pPos);
             Shader.SetGlobalVector(ID_NavTo, sPos);
             Shader.SetGlobalFloat(ID_NavR, Mathf.Max(0.01f, navRadius));
+            Shader.SetGlobalFloat(ID_NavS, Mathf.Clamp01(navStrength));
             Shader.SetGlobalFloat(ID_LodOn, 1f);
             Shader.SetGlobalFloat(ID_DataTime, GameTime());
 
