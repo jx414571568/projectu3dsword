@@ -38,11 +38,11 @@ Material:
     - _ReflGateHigh: 0.45
     - _ReflGateLow: 0.06
     - _ReflectionBlur: 0.017
-    - _ReflectionStrength: 0.52
+    - _ReflectionStrength: 0.5
     - _SideDarken: 0.62
     - _TintStrength: 0.75
-    - _TopLight: 0.28
+    - _TopLight: 0.12
     m_Colors:
-    - _BaseCol: {r: 0.013, g: 0.017, b: 0.022, a: 1}
+    - _BaseCol: {r: 0.006, g: 0.008, b: 0.011, a: 1}
     - _ReflectionTint: {r: 0.66, g: 0.9, b: 1.05, a: 1}
   m_BuildTextureStacks: []
