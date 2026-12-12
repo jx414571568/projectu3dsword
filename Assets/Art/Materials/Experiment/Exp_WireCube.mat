@@ -25,13 +25,16 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _EdgeIntensity: 0.45
+    - _EdgeIntensity: 0.62
     - _EdgeWidthPx: 1.6
     - _FaceAlpha: 0
-    - _FadeEnd: 45
-    - _FadeStart: 12
-    - _MinAlpha: 0.2
+    - _FadeEnd: 46
+    - _FadeStart: 14
+    - _FlowAmp: 0.2
+    - _FlowScale: 6.28
+    - _FlowSpeed: 1.1
+    - _MinAlpha: 0.25
     m_Colors:
-    - _EdgeCol: {r: 0.28, g: 0.62, b: 0.84, a: 1}
+    - _EdgeCol: {r: 0.4, g: 0.8, b: 1.04, a: 1}
     - _FaceCol: {r: 0.02, g: 0.03, b: 0.044999972, a: 1}
   m_BuildTextureStacks: []
