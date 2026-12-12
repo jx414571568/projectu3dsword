@@ -32,13 +32,13 @@ Material:
     - _BevelWidth: 0.06
     - _FadeEnd: 150
     - _FadeStart: 45
-    - _FrostGrain: 0.24
+    - _FrostGrain: 0.08
     - _Grain: 0.05
     - _GrooveDarken: 0.94
     - _ReflGateHigh: 0.45
     - _ReflGateLow: 0.06
-    - _ReflectionBlur: 0.017
-    - _ReflectionStrength: 0.5
+    - _ReflectionBlur: 0.02
+    - _ReflectionStrength: 0.4
     - _SideDarken: 0.62
     - _TintStrength: 0.75
     - _TopLight: 0.12

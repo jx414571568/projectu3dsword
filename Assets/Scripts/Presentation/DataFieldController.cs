@@ -131,10 +131,12 @@ namespace Sword.Presentation
             Shader.SetGlobalFloat(ID_LodOn, 1f);
             Shader.SetGlobalFloat(ID_DataTime, GameTime());
 
-            float target = navActive ? 1f : 0f;
+            // 回放时不展示导航条（ReplayDirector.IsReplaying）
+            bool replaying = ReplayDirector.IsReplaying;
+            float target = (navActive && !replaying) ? 1f : 0f;
             float dt = Application.isPlaying ? Time.unscaledDeltaTime : 0.016f;
             navAlpha = Mathf.MoveTowards(navAlpha, target, Mathf.Max(0.01f, navFadeSpeed) * dt);
-            Shader.SetGlobalFloat(ID_NavAlpha, navAlpha);
+            Shader.SetGlobalFloat(ID_NavAlpha, replaying ? 0f : navAlpha);
         }
 
         private void ResolveRefs()
