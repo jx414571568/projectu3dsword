@@ -3,16 +3,13 @@ using UnityEngine;
 namespace Sword.Presentation
 {
     /// <summary>
-    /// 数据方块场控制器（2026-12-12 v4）：驱动 WireCube 的 4 级显示 LOD 与电子流闪烁。
+    /// 数据方块场控制器（2026-12-12 v5）：驱动 WireCube 的 4 级显示 LOD 与电子流闪烁。
+    /// 分级（shader 内取 max）：稀疏=玩家附近(稀疏量级) / 标准=神龛附近(密集) / 导航=到[玩家→神龛]路径的距离密度；全 0=无。
+    /// 闪烁 _DataTime=TimeSystem.GameTime（时停冻结），无 TimeSystem 回退编辑器时间。
     ///
-    /// 分级（shader 内计算，取 max）：
-    ///   · 稀疏：玩家 sparseRadius(10m) 内越近越多，但整体是**稀疏量级**（sparseStrength≈0.35）
-    ///   · 标准：神龛附近**密集**（attnStrength≈1.0），越近越密
-    ///   · 导航：**按到[玩家→神龛]路径的距离**决定密度（越近越密），navRadius 控制走廊半宽；navActive 渐隐
-    /// 三者为 0 = 无。
-    /// 闪烁 _DataTime 取自 TimeSystem.GameTime（时停冻结）；无 TimeSystem 回退编辑器时间。
-    ///
-    /// 编辑期本后台编辑器不稳定 tick ExecuteAlways 的 Update，故提供 ApplyNow() 供生成脚本显式调用。
+    /// 关键：每块方块的 _Rnd（密度阈值）存在 MaterialPropertyBlock 里，而 **MPB 不会被序列化**，
+    /// 场景保存/重载后会丢（回落到材质默认 0.5 → 稀疏块全被挡掉）。因此本组件在 OnEnable 里
+    /// **按子物体序号确定性地重刷每块 _Rnd**（序号稳定），确保每次加载都恢复稀疏密度。
     /// </summary>
     [ExecuteAlways]
     [DisallowMultipleComponent]
@@ -47,24 +44,70 @@ namespace Sword.Presentation
         private static readonly int ID_LodOn = Shader.PropertyToID("_DataLodOn");
         private static readonly int ID_DataTime = Shader.PropertyToID("_DataTime");
         private static readonly int ID_NavAlpha = Shader.PropertyToID("_NavAlpha");
+        private static readonly int ID_Rnd = Shader.PropertyToID("_Rnd");
 
         private float navAlpha;
+        private MeshRenderer[] cubeRenderers;
+        private MaterialPropertyBlock mpb;
 
         public void SetNavActive(bool value) => navActive = value;
 
         private void OnEnable()
         {
             ResolveRefs();
+            CacheCubes();
+            ApplyPerCubeRnd();
             navAlpha = navActive ? 1f : 0f;
-            ApplyNow();
+            ApplyGlobals();
         }
 
         private void OnDisable() => Shader.SetGlobalFloat(ID_NavAlpha, 0f);
 
-        private void Update() => ApplyNow();
+        private void Update() => ApplyGlobals();
 
-        /// <summary>一次性刷新全部全局参数（运行时每帧、编辑期由生成脚本显式调用）。</summary>
+        /// <summary>编辑期显式刷新（本后台编辑器 ExecuteAlways 的 Update 不 tick）：重刷每块 _Rnd + 全局。</summary>
         public void ApplyNow()
+        {
+            CacheCubes();
+            ApplyPerCubeRnd();
+            ApplyGlobals();
+        }
+
+        private void CacheCubes()
+        {
+            if (cubeRenderers != null) return;
+            var list = new System.Collections.Generic.List<MeshRenderer>();
+            foreach (Transform c in transform)
+            {
+                if (c.name == "NavFlow") continue;
+                var mr = c.GetComponent<MeshRenderer>();
+                if (mr != null) list.Add(mr);
+            }
+            cubeRenderers = list.ToArray();
+        }
+
+        /// <summary>按子物体序号确定性重刷每块 _Rnd（MPB 不序列化，需每次加载恢复）。</summary>
+        private void ApplyPerCubeRnd()
+        {
+            if (cubeRenderers == null) return;
+            if (mpb == null) mpb = new MaterialPropertyBlock();
+            for (int i = 0; i < cubeRenderers.Length; i++)
+            {
+                var mr = cubeRenderers[i];
+                if (mr == null) continue;
+                mr.GetPropertyBlock(mpb);
+                mpb.SetFloat(ID_Rnd, Hash(i));
+                mr.SetPropertyBlock(mpb);
+            }
+        }
+
+        private static float Hash(int i)
+        {
+            float v = Mathf.Sin((i + 1) * 12.9898f) * 43758.5453f;
+            return v - Mathf.Floor(v);
+        }
+
+        private void ApplyGlobals()
         {
             ResolveRefs();
 
