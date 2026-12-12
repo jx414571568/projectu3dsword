@@ -42927,7 +42927,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 472506, guid: f05268847e43474cbe59dafc881a88d7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.5
+      value: -3.07
       objectReference: {fileID: 0}
     - target: {fileID: 472506, guid: f05268847e43474cbe59dafc881a88d7, type: 3}
       propertyPath: m_LocalPosition.y
@@ -42935,7 +42935,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 472506, guid: f05268847e43474cbe59dafc881a88d7, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.5
+      value: -6.23
       objectReference: {fileID: 0}
     - target: {fileID: 472506, guid: f05268847e43474cbe59dafc881a88d7, type: 3}
       propertyPath: m_LocalRotation.w
@@ -116140,7 +116140,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 46706584}
   shrine: {fileID: 1675771418}
-  sparseRadius: 10
+  sparseRadius: 4.2000003
   sparseStrength: 0.35
   attnRadius: 7
   attnStrength: 1
