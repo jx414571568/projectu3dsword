@@ -116141,16 +116141,12 @@ MonoBehaviour:
   player: {fileID: 46706584}
   shrine: {fileID: 1675771418}
   sparseRadius: 10
+  sparseStrength: 0.35
   attnRadius: 7
   attnStrength: 1
   navActive: 1
+  navRadius: 3.5
   navFadeSpeed: 2.5
-  navSegments: 20
-  navTMin: 0.08
-  navTMax: 0.92
-  navSegSize: {x: 1.5, y: 0.22, z: 1}
-  navSegScale: 0.5
-  navHoverY: 0.75
 --- !u!4 &940265614
 Transform:
   m_ObjectHideFlags: 0

@@ -1,11 +1,10 @@
-// WireCube（2026-12-12 v3）：数据方块 + 4 级显示 LOD + 电子流闪烁（受时停）。
-// 单块 = 透明面 + 12 条发光棱线。整片地板由大量小方块组成，按「数据分级」决定显隐密度：
-//   · 稀疏：距玩家 < _DataSparseRadius 越近越密（远→无）
-//   · 标准：注意力引导区，距 _DataAttnPos(神龛) 越近越密（远→无）
-//   · 稀疏与标准取 max；无 = 两者都为 0 → 隐藏
-//   · 导航(_LodMode=1)：与稀疏/标准无关，按 _NavAlpha 渐显渐隐
-//   · 闪烁用 _DataTime（由 DataFieldController 传游戏时间）→ 时停时冻结
-// 每块 _Rnd ∈[0,1]（MPB）作为密度阈值：可见 = smoothstep(_Rnd-0.1,_Rnd+0.1, d)。
+// WireCube（2026-12-12 v4）：数据方块 + 4 级 LOD（+导航按到路径距离的密度）+ 电子流闪烁（受时停）。
+//   · 稀疏：玩家 _DataSparseRadius(10m) 内，越近越多，但**整体是稀疏量级**（× _DataSparseStrength≈0.35）
+//   · 标准：神龛附近**密集**（× _DataAttnStrength≈1.0），越近越密
+//   · 导航：**按到[玩家→神龛]路径的距离**决定密度——离路径越近越密，越远越稀；_NavAlpha 控制整体显隐
+//   · 稀疏/标准/导航取 max；都为 0 = 无
+//   · 每块 _Rnd 作为密度阈值：可见 = smoothstep(_Rnd-0.1,_Rnd+0.1, d)
+//   · 闪烁用 _DataTime（游戏时间，时停冻结）
 Shader "Sword/WireCube"
 {
     Properties
@@ -61,28 +60,22 @@ Shader "Sword/WireCube"
                 float _LodMode;
             CBUFFER_END
 
-            // 全局参数（DataFieldController 每帧 SetGlobal*），不能放进 UnityPerMaterial
+            // 全局参数（DataFieldController）
             float4 _DataPlayerPos;
             float  _DataSparseRadius;
+            float  _DataSparseStrength;
             float4 _DataAttnPos;
             float  _DataAttnRadius;
             float  _DataAttnStrength;
+            float4 _DataNavFrom;
+            float4 _DataNavTo;
+            float  _DataNavRadius;
             float  _DataLodOn;
             float  _DataTime;
             float  _NavAlpha;
 
-            struct Attributes
-            {
-                float4 positionOS : POSITION;
-                float3 normalOS   : NORMAL;
-            };
-
-            struct Varyings
-            {
-                float4 positionCS : SV_POSITION;
-                float3 positionWS : TEXCOORD0;
-                float3 positionOS : TEXCOORD1;
-            };
+            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; };
+            struct Varyings { float4 positionCS : SV_POSITION; float3 positionWS : TEXCOORD0; float3 positionOS : TEXCOORD1; };
 
             Varyings Vert(Attributes IN)
             {
@@ -106,7 +99,6 @@ Shader "Sword/WireCube"
                 float fade = 1.0 - saturate((camDist - _FadeStart) / max(1.0, _FadeEnd - _FadeStart));
                 fade = lerp(_MinAlpha, 1.0, fade);
 
-                // 电子流闪烁（受 _DataTime 驱动 → 时停冻结）
                 float phase = dot(i.positionWS.xz, float2(_FlowScale, _FlowScale * 1.37));
                 float flick = 0.5 + 0.5 * sin(_DataTime * _FlowSpeed + phase);
                 float glow = _EdgeIntensity * (1.0 + _FlowAmp * (flick - 0.5));
@@ -114,23 +106,35 @@ Shader "Sword/WireCube"
                 float3 col = _EdgeCol.rgb * (glow * fade) + _FaceCol.rgb * (_FaceAlpha * fade);
                 float alpha = saturate(edge * fade + _FaceAlpha * fade);
 
-                // --- 数据分级显隐 ---
+                // --- 数据分级密度 ---
                 float lodV = 1.0;
-                if (_LodMode < 0.5)      // 数据块：稀疏 ∪ 标准 取 max
+                if (_LodMode < 0.5)
                 {
+                    // 稀疏：玩家附近，量级压低（稀疏）
                     float dp = distance(i.positionWS, _DataPlayerPos.xyz);
-                    float dSparse = 1.0 - saturate(dp / max(_DataSparseRadius, 1e-3));
+                    float dSparse = (1.0 - saturate(dp / max(_DataSparseRadius, 1e-3))) * _DataSparseStrength;
+
+                    // 标准：神龛附近，密集
                     float da = distance(i.positionWS, _DataAttnPos.xyz);
                     float dStd = (1.0 - saturate(da / max(_DataAttnRadius, 1e-3))) * _DataAttnStrength;
-                    float d = max(dSparse, dStd);
+
+                    // 导航：到 [玩家→神龛] 路径（XZ 线段）的距离，越近越密
+                    float2 P = i.positionWS.xz;
+                    float2 A = _DataNavFrom.xz;
+                    float2 B = _DataNavTo.xz;
+                    float2 AB = B - A;
+                    float t = saturate(dot(P - A, AB) / max(dot(AB, AB), 1e-4));
+                    float dPath = length(P - (A + AB * t));
+                    float dNav = (1.0 - saturate(dPath / max(_DataNavRadius, 1e-3))) * saturate(_NavAlpha);
+
+                    float d = max(max(dSparse, dStd), dNav);
                     float v = smoothstep(_Rnd - 0.10, _Rnd + 0.10, d);
                     lodV = lerp(1.0, v, saturate(_DataLodOn));
                 }
-                else if (_LodMode < 1.5) // 导航条：独立渐隐，不受稀疏/标准影响
+                else if (_LodMode < 1.5)
                 {
                     lodV = saturate(_NavAlpha);
                 }
-                // 否则 _LodMode>=2：原样（不参与分级）
 
                 alpha *= lodV;
                 return float4(col, alpha);
